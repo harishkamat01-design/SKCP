@@ -22,7 +22,7 @@ import {
 
 import usePagination from "../../../hooks/usePagination";
 import useTableSort from "../../../hooks/useTableSort";
-
+import "./Payment.css";
 const PAYMENT_MODES = [
     "CASH",
     "UPI",
