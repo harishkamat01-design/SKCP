@@ -2,7 +2,11 @@
 package com.skcp.repository;
 
 import com.skcp.entity.Payment;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -11,21 +15,21 @@ import java.util.Optional;
 @Repository
 public interface PaymentRepository extends JpaRepository<Payment, Integer> {
 
-    // ============================================================
-    // FIND ALL PAYMENTS BY RECORD STATUS
-    // ============================================================
+    /**
+     * Locks the payment row while a payment allocation is being processed.
+     */
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT p FROM Payment p WHERE p.paymentId = :paymentId")
+    Optional<Payment> findByIdForUpdate(
+            @Param("paymentId") Integer paymentId);
 
+    // Find payments by record status.
     List<Payment> findByRecordStatus(String recordStatus);
 
-
-    // ============================================================
-    // FIND PAYMENT BY ID AND RECORD STATUS
-    // ============================================================
-
+    // Find a payment by ID and record status.
     Optional<Payment> findByPaymentIdAndRecordStatus(
             Integer paymentId,
-            String recordStatus
-    );
+            String recordStatus);
 }
 
 

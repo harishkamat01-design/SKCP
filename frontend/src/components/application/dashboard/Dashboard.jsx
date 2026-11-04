@@ -198,7 +198,7 @@ function Dashboard({ onNavigate }) {
                 Start the day by recording labour attendance.
               </span>
               <span className="dcc-action-link">
-                Open Attendance →
+                Open Attendance
               </span>
             </span>
 
@@ -222,7 +222,7 @@ function Dashboard({ onNavigate }) {
                 Record the blocks produced for the day.
               </span>
               <span className="dcc-action-link">
-                Open Production →
+                Open Production
               </span>
             </span>
 
@@ -283,8 +283,8 @@ function Dashboard({ onNavigate }) {
       ))}
 
       <footer className="dcc-footer">
-        <span>SKCP · Business Centre</span>
         <span>Quality first</span>
+        <span>SKCP · Business Centre</span>
         <span>Every block matters</span>
       </footer>
     </div>

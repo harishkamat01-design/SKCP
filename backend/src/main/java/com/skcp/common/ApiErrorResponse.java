@@ -1,54 +1,26 @@
 /* Since we changed the standard response contract, update the error response too. */
-
-
 package com.skcp.common;
-
 import java.time.LocalDateTime;
-
 public class ApiErrorResponse
 {
-
-    // ============================================================
     // RESPONSE STATUS
-    // ============================================================
-
     private String status;
 
-
-    // ============================================================
     // RESPONSE MESSAGE
-    // ============================================================
-
     private String message;
 
-
-    // ============================================================
     // ERROR
-    // ============================================================
-
     private String error;
 
-
-    // ============================================================
     // TIMESTAMP
-    // ============================================================
-
     private LocalDateTime timestamp;
 
-
-    // ============================================================
-    // DEFAULT CONSTRUCTOR
-    // ============================================================
-
+ // DEFAULT CONSTRUCTOR
     public ApiErrorResponse()
     {
     }
 
-
-    // ============================================================
-    // PRIVATE CONSTRUCTOR
-    // ============================================================
-
+// PRIVATE CONSTRUCTOR
     private ApiErrorResponse(
             String status,
             String message,
@@ -61,11 +33,7 @@ public class ApiErrorResponse
         this.timestamp = LocalDateTime.now();
     }
 
-
-    // ============================================================
     // FAILURE RESPONSE
-    // ============================================================
-
     public static ApiErrorResponse failure(
             String message,
             String error
@@ -78,11 +46,7 @@ public class ApiErrorResponse
         );
     }
 
-
-    // ============================================================
-    // GETTERS
-    // ============================================================
-
+   // GETTERS
     public String getStatus()
     {
         return status;
@@ -106,11 +70,7 @@ public class ApiErrorResponse
         return timestamp;
     }
 
-
-    // ============================================================
-    // SETTERS
-    // ============================================================
-
+   // SETTERS
     public void setStatus(String status)
     {
         this.status = status;
@@ -135,73 +95,3 @@ public class ApiErrorResponse
     }
 
 }
-
-
-
-
-
-/*
-package com.skcp.common;
-
-import java.time.LocalDateTime;
-
-public class ApiErrorResponse 
-
-{
-    private boolean success;
-    private String message;
-    private String error;
-    private LocalDateTime timestamp;
-
-    public ApiErrorResponse() 
-    {
-    }
-
-    private ApiErrorResponse(
-            boolean success,
-            String message,
-            String error) 
-    {
-        this.success = success;
-        this.message = message;
-        this.error = error;
-        this.timestamp = LocalDateTime.now();
-    }
-
-    public static ApiErrorResponse failure(
-            String message,
-            String error
-    ) 
-    {
-        return new ApiErrorResponse(
-                false,
-                message,
-                error);
-    }
-
-
-
-
-    public boolean isSuccess() //If Success
-    {
-        return success;
-    }
-
-    public String getMessage() 
-    {
-        return message;
-    }
-
-    public String getError() 
-    {
-        return error;
-    }
-
-    public LocalDateTime getTimestamp() 
-    {
-        return timestamp;
-    }
-}
-
-
-*/

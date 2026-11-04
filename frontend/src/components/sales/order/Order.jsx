@@ -132,14 +132,34 @@ function Order({ onOpenPayment }) {
             setError("");
 
             const result = await apiGet("/api/orders");
+            const orderRecords = Array.isArray(result?.data)
+                ? result.data
+                : [];
 
-            console.log("Order API response:", result);
+            // Load the same detailed order data used by the Order Bill.
+            // This keeps list summaries consistent with the existing View screen.
+            const detailedOrders = await Promise.all(
+                orderRecords.map(async (order) => {
+                    try {
+                        const detailResult = await apiGet(
+                            `/api/orders/${order.orderId}`
+                        );
 
-            setOrders(
-                Array.isArray(result?.data)
-                    ? result.data
-                    : []
+                        return {
+                            ...order,
+                            ...(detailResult?.data || {}),
+                        };
+                    } catch (detailError) {
+                        console.error(
+                            `Unable to load details for order ${order.orderId}:`,
+                            detailError
+                        );
+                        return order;
+                    }
+                })
             );
+
+            setOrders(detailedOrders);
         } catch (err) {
             console.error(
                 "Error fetching orders:",
@@ -1961,6 +1981,12 @@ function Order({ onOpenPayment }) {
                                                     : " ↓")}
                                         </th>
 
+                                        <th>ORDER ITEMS</th>
+                                        <th>TOTAL AMOUNT</th>
+                                        <th>PAID AMOUNT</th>
+                                        <th>BALANCE AMOUNT</th>
+                                        <th>PAYMENT STATUS</th>
+
                                         <th
                                             onClick={() =>
                                                 handleSort(
@@ -1971,7 +1997,7 @@ function Order({ onOpenPayment }) {
                                                 cursor: "pointer",
                                             }}
                                         >
-                                            STATUS
+                                            ORDER STATUS
                                             {sortKey ===
                                                 "orderStatus" &&
                                                 (sortDirection ===
@@ -2017,6 +2043,44 @@ function Order({ onOpenPayment }) {
                                                     {formatDate(
                                                         order.expectedDeliveryDate
                                                     )}
+                                                </td>
+
+                                                <td className="order-items-list-cell">
+                                                    {Array.isArray(order.items) && order.items.length > 0 ? (
+                                                        <div className="order-items-list">
+                                                            {order.items.map((item, index) => (
+                                                                <div
+                                                                    className="order-list-item"
+                                                                    key={`${item.orderItemId || item.productId || "item"}-${index}`}
+                                                                >
+                                                                    <strong>{item.productName || "Product"}</strong>
+                                                                        {" "}Size: {item.productSize || "-"}
+                                                                        {" "}Qty: {item.orderedQuantity ?? 0}
+                                                                        {" "}Rate: {formatCurrency(item.unitSellingPrice)}
+                                                                </div>
+                                                            ))}
+                                                        </div>
+                                                    ) : (
+                                                        <span className="order-list-muted">Details unavailable</span>
+                                                    )}
+                                                </td>
+
+                                                <td><strong>{formatCurrency(order.totalAmount)}</strong></td>
+                                                <td>{formatCurrency(order.paidAmount)}</td>
+                                                <td className="order-balance-cell">
+                                                    <strong>{formatCurrency(order.balance)}</strong>
+                                                </td>
+
+                                                <td>
+                                                    <span className={
+                                                        order.paymentStatus === "PAID"
+                                                            ? "badge bg"
+                                                            : order.paymentStatus === "PARTIAL"
+                                                                ? "badge br"
+                                                                : "badge br"
+                                                    }>
+                                                        {order.paymentStatus || "PENDING"}
+                                                    </span>
                                                 </td>
 
                                                 <td>
@@ -2073,6 +2137,29 @@ function Order({ onOpenPayment }) {
                                                             }
                                                         >
                                                             Delete
+                                                        </button>
+
+                                                        <button
+                                                            type="button"
+                                                            className="action-btn collect-payment-btn"
+                                                            onClick={() => {
+                                                                if (
+                                                                    typeof onOpenPayment === "function" &&
+                                                                    Number(order.balance || 0) > 0
+                                                                ) {
+                                                                    onOpenPayment({
+                                                                        customerId: Number(order.customerId),
+                                                                        orderId: Number(order.orderId),
+                                                                    });
+                                                                }
+                                                            }}
+                                                            disabled={
+                                                                deleteSaving ||
+                                                                Number(order.balance || 0) <= 0 ||
+                                                                typeof onOpenPayment !== "function"
+                                                            }
+                                                        >
+                                                            Collect Payment
                                                         </button>
                                                     </div>
                                                 </td>

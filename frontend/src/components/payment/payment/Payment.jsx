@@ -320,6 +320,15 @@ function Payment({ paymentContext }) {
                     "ACTIVE"
         );
 
+    // Returns the distinct Order IDs linked to a payment through active allocations.
+    const getOrderIdsForPayment = (paymentId) =>
+        [...new Set(
+            getActiveAllocationsForPayment(paymentId)
+                .map((allocation) => allocation.orderId)
+                .filter((orderId) => orderId !== null && orderId !== undefined && orderId !== "")
+                .map((orderId) => String(orderId))
+        )];
+
     const getTotalAllocated = (
         paymentId
     ) =>
@@ -371,6 +380,7 @@ function Payment({ paymentContext }) {
             (payment) => {
                 const searchableText = [
                     payment.paymentId,
+                    ...getOrderIdsForPayment(payment.paymentId),
                     payment.customerId,
                     payment.customerName,
                     payment.paymentDate,
@@ -734,7 +744,23 @@ function Payment({ paymentContext }) {
                 ""
                     ? null
                     : formData.remarks.trim(),
+            ...(!editingPayment && formData.orderId
+                ? { orderId: Number(formData.orderId) }
+                : {}),
         };
+
+        // Fast UI check before any payment record is submitted. The backend
+        // repeats this check under an order-row lock and is authoritative.
+        if (!editingPayment && formData.orderId) {
+            const paymentAmount = Number(formData.totalAmountReceived);
+            const unpaidAmount = Number(orderSummary?.balance ?? 0);
+            if (paymentAmount > unpaidAmount) {
+                setFormError(
+                    `Payment amount ₹${paymentAmount.toFixed(2)} cannot exceed the Unpaid Amount ₹${unpaidAmount.toFixed(2)}.`
+                );
+                return;
+            }
+        }
 
         setSaving(true);
 
@@ -748,74 +774,13 @@ function Payment({ paymentContext }) {
                     payload
                 );
             } else {
-                const paymentResponse =
-                    await apiPost(
-                        "/api/payments",
-                        payload
-                    );
-
-                const createdPayment =
-                    paymentResponse?.data ||
-                    paymentResponse;
-
-                const paymentId =
-                    createdPayment?.paymentId;
-
-                if (!paymentId) {
-                    throw new Error(
-                        "Payment was created but Payment ID was not returned."
-                    );
-                }
-
-                // Automatically allocate the payment
-                // to the current Order
-                if (formData.orderId) {
-                    const paymentAmount =
-                        Number(
-                            formData.totalAmountReceived
-                        );
-
-                    const unpaidAmount =
-                        Number(
-                            orderSummary?.balance ||
-                                0
-                        );
-
-                    if (
-                        paymentAmount >
-                        unpaidAmount
-                    ) {
-                        throw new Error(
-                            `Payment amount ₹${paymentAmount.toFixed(
-                                2
-                            )} cannot exceed the Unpaid Amount ₹${unpaidAmount.toFixed(
-                                2
-                            )}.`
-                        );
-                    }
-
-                    const allocationPayload =
-                        {
-                            paymentId:
-                                Number(
-                                    paymentId
-                                ),
-                            orderId:
-                                Number(
-                                    formData.orderId
-                                ),
-                            allocatedAmount:
-                                paymentAmount,
-                            allocationDate:
-                                formData.paymentDate,
-                            remarks: null,
-                        };
-
-                    await apiPost(
-                        "/api/payment-allocations",
-                        allocationPayload
-                    );
-                }
+                // The backend creates the payment and its initial order
+                // allocation atomically when orderId is included. Do not
+                // send a second allocation request from the frontend.
+                await apiPost(
+                    "/api/payments",
+                    payload
+                );
             }
 
             setFormSuccess(
@@ -1156,6 +1121,10 @@ function Payment({ paymentContext }) {
                                     </th>
 
                                     <th>
+                                        ORDER ID
+                                    </th>
+
+                                    <th>
                                         <button
                                             type="button"
                                             className="table-sort-btn"
@@ -1314,6 +1283,10 @@ function Payment({ paymentContext }) {
                                                     {
                                                         payment.paymentId
                                                     }
+                                                </td>
+
+                                                <td>
+                                                    {getOrderIdsForPayment(payment.paymentId).join(", ") || "—"}
                                                 </td>
 
                                                 <td>

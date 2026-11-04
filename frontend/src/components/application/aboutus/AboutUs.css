@@ -517,13 +517,7 @@
 ========================================================= */
 
 @media (max-width: 1000px) {
-  .skcp-about-us .about-highlight-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 
-  .skcp-about-us .about-team-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
   .skcp-about-us .about-values-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -562,9 +556,6 @@
     margin-bottom: 14px;
   }
 
-  .skcp-about-us .about-values-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 600px) {

@@ -237,9 +237,6 @@
 }
 
 .reports-page .btn,
-.reports-page .report-btn,
-.reports-page .download-btn,
-.reports-page .pdf-button,
 .reports-page .action-btn {
   display: inline-flex;
   align-items: center;
@@ -254,9 +251,6 @@
 }
 
 .reports-page .btn:hover,
-.reports-page .report-btn:hover,
-.reports-page .download-btn:hover,
-.reports-page .pdf-button:hover,
 .reports-page .action-btn:hover {
   background: var(--reports-button-hover);
   box-shadow: 0 2px 5px rgba(35, 52, 72, 0.12);
@@ -282,10 +276,7 @@
 
 /* Table container */
 
-.reports-page .table-wrap,
-.reports-page .table-container,
-.reports-page .report-table-container,
-.reports-page .table-wrapper {
+.reports-page .table-wrap {
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
@@ -381,8 +372,7 @@
 
 /* ---------- Pagination ---------- */
 
-.reports-page .pagination,
-.reports-page .report-pagination {
+.reports-page .pagination {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -392,8 +382,7 @@
   color: var(--reports-muted);
 }
 
-.reports-page .pagination button,
-.reports-page .report-pagination button {
+.reports-page .pagination button {
   min-width: 34px;
   min-height: 34px;
   padding: 6px 10px;
@@ -403,13 +392,11 @@
   color: var(--reports-text);
 }
 
-.reports-page .pagination button:hover,
-.reports-page .report-pagination button:hover {
+.reports-page .pagination button:hover {
   background: var(--reports-blue);
 }
 
-.reports-page .pagination button.active,
-.reports-page .report-pagination button.active {
+.reports-page .pagination button.active {
   background: var(--reports-lavender);
   border-color: #cbb8df;
   font-weight: 700;
@@ -571,8 +558,7 @@ body.dark .reports-page {
     padding: 9px 10px;
   }
 
-  .reports-page .pagination,
-  .reports-page .report-pagination {
+  .reports-page .pagination {
     justify-content: center;
   }
 }

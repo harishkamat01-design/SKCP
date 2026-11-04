@@ -146,8 +146,6 @@ font-size: 12px;
    ========================================================= */
 
 .page.raw-material-page .fld {
-  display: flex;
-  flex-direction: column;
   gap: 6px;
   min-width: 0;
 }
@@ -337,8 +335,6 @@ font-size: 12px;
    ========================================================= */
 
 .page.raw-material-page .badge {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
   padding: 4px 9px;
   border-radius: 999px;
@@ -374,7 +370,6 @@ font-size: 12px;
 
 .page.raw-material-page .empty-state {
   padding: 20px;
-  text-align: center;
   color: var(--raw-muted);
 }
 
@@ -670,10 +665,6 @@ font-size: 12px;
 
   .page.raw-material-page .customer-modal-section {
     padding: 12px;
-  }
-
-  .page.raw-material-page .table-wrap {
-    overflow-x: auto;
   }
 
   .page.raw-material-page table {

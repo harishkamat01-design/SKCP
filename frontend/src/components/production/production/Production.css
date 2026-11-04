@@ -169,8 +169,6 @@
    ============================================================ */
 
 .production-page .fld {
-    display: flex;
-    flex-direction: column;
     gap: 6px;
     min-width: 0;
 }
@@ -258,15 +256,11 @@
    ============================================================ */
 
 .production-page .form-grid {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
     width: 100%;
 }
 
-.production-page .form-grid .f-full {
-    grid-column: 1 / -1;
-}
 
 .production-page .form-grid .fld {
     align-self: start;
@@ -484,8 +478,6 @@
    ============================================================ */
 
 .production-page .badge {
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
     padding: 4px 9px;
     border: 1px solid transparent;

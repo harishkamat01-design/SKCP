@@ -10,610 +10,398 @@ import com.skcp.entity.PaymentAllocation;
 import com.skcp.exception.DuplicateResourceException;
 import com.skcp.exception.ResourceNotFoundException;
 import com.skcp.mapper.PaymentAllocationMapper;
+import com.skcp.repository.OrderItemRepository;
 import com.skcp.repository.OrderRepository;
 import com.skcp.repository.PaymentAllocationRepository;
 import com.skcp.repository.PaymentRepository;
-
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
 public class PaymentAllocationService {
 
-    // ============================================================
-    // DEPENDENCIES
-    // ============================================================
+    private static final String ACTIVE = "ACTIVE";
+    private static final String INACTIVE = "INACTIVE";
 
     private final PaymentAllocationRepository paymentAllocationRepository;
     private final PaymentRepository paymentRepository;
     private final OrderRepository orderRepository;
+    private final OrderItemRepository orderItemRepository;
     private final PaymentAllocationMapper paymentAllocationMapper;
-
-
-    // ============================================================
-    // CONSTRUCTOR INJECTION
-    // ============================================================
 
     public PaymentAllocationService(
             PaymentAllocationRepository paymentAllocationRepository,
             PaymentRepository paymentRepository,
             OrderRepository orderRepository,
+            OrderItemRepository orderItemRepository,
             PaymentAllocationMapper paymentAllocationMapper) {
 
         this.paymentAllocationRepository = paymentAllocationRepository;
         this.paymentRepository = paymentRepository;
         this.orderRepository = orderRepository;
+        this.orderItemRepository = orderItemRepository;
         this.paymentAllocationMapper = paymentAllocationMapper;
     }
 
-
-    // ============================================================
-    // CREATE PAYMENT ALLOCATION
-    // ============================================================
-    //
-    // Business rules:
-    //
-    // 1. Payment must exist.
-    // 2. Payment must be ACTIVE.
-    // 3. Order must exist.
-    // 4. Order must be ACTIVE.
-    // 5. Payment and Order must belong to same Customer.
-    // 6. Allocation amount must be greater than zero.
-    // 7. Total ACTIVE allocations must not exceed
-    //    Payment.totalAmountReceived.
-    //
-    // ============================================================
-
+    @Transactional
     public PaymentAllocationResponse createPaymentAllocation(
             PaymentAllocationCreateRequest request) {
 
-        // --------------------------------------------------------
-        // Convert Request DTO → Entity
-        // --------------------------------------------------------
-
-        PaymentAllocation paymentAllocation =
-                paymentAllocationMapper.toEntity(request);
-
-
-        // --------------------------------------------------------
-        // Validate and Fetch Payment
-        // --------------------------------------------------------
-
         Integer paymentId = request.getPaymentId();
-
-        Payment payment = paymentRepository.findById(paymentId)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException(
-                                "Payment not found with ID: " + paymentId
-                        )
-                );
-
-
-        // --------------------------------------------------------
-        // Payment must be ACTIVE
-        // --------------------------------------------------------
-
-        if (!"ACTIVE".equals(payment.getRecordStatus())) {
-
-            throw new ResourceNotFoundException(
-                    "Payment not found with ID: " + paymentId
-            );
-        }
-
-
-        // --------------------------------------------------------
-        // Validate and Fetch Order
-        // --------------------------------------------------------
-
         Integer orderId = request.getOrderId();
 
-        Order order = orderRepository.findById(orderId)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException(
-                                "Order not found with ID: " + orderId
-                        )
-                );
+        // Lock the order before checking its outstanding balance.
+        Order order = orderRepository.findByIdForUpdate(orderId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Order not found with ID: " + orderId));
 
+        Payment payment = paymentRepository.findByIdForUpdate(paymentId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Payment not found with ID: " + paymentId));
 
-        // --------------------------------------------------------
-        // Order must be ACTIVE
-        // --------------------------------------------------------
-
-        if (!"ACTIVE".equals(order.getRecordStatus())) {
-
-            throw new ResourceNotFoundException(
-                    "Order not found with ID: " + orderId
-            );
-        }
-
-
-        // --------------------------------------------------------
-        // Payment and Order must belong to same Customer
-        // --------------------------------------------------------
-
+        validateActivePayment(payment);
+        validateActiveOrder(order);
         validateSameCustomer(payment, order);
 
+        PaymentAllocation allocation =
+                paymentAllocationMapper.toEntity(request);
 
-        // --------------------------------------------------------
-        // Validate Allocation Amount
-        // --------------------------------------------------------
+        BigDecimal amount = allocation.getAllocatedAmount();
+        validateAllocationAmount(amount);
 
-        validateAllocationAmount(
-                paymentAllocation.getAllocatedAmount()
-        );
+        validatePaymentBalance(payment, amount, null);
+        validateOrderBalance(order, amount, null);
 
-
-        // --------------------------------------------------------
-        // Calculate Already Allocated Amount
-        // --------------------------------------------------------
-
-        BigDecimal alreadyAllocated =
-                getActiveAllocatedAmountForPayment(paymentId);
-
-
-        // --------------------------------------------------------
-        // Calculate Remaining Payment Amount
-        // --------------------------------------------------------
-
-        BigDecimal remainingPaymentAmount =
-                payment.getTotalAmountReceived()
-                        .subtract(alreadyAllocated);
-
-
-        // --------------------------------------------------------
-        // Allocation Cannot Exceed Remaining Payment
-        // --------------------------------------------------------
-
-        if (paymentAllocation.getAllocatedAmount()
-                .compareTo(remainingPaymentAmount) > 0) {
-
-            throw new IllegalArgumentException(
-                    "Allocated amount exceeds remaining payment amount. "
-                            + "Remaining amount available: "
-                            + remainingPaymentAmount
-            );
-        }
-
-
-        // --------------------------------------------------------
-        // Set Managed Parent Entities
-        // --------------------------------------------------------
-
-        paymentAllocation.setPayment(payment);
-        paymentAllocation.setOrder(order);
-
-
-        // --------------------------------------------------------
-        // New Allocation is ACTIVE
-        // --------------------------------------------------------
-
-        paymentAllocation.setRecordStatus("ACTIVE");
-
-
-        // --------------------------------------------------------
-        // Save
-        // --------------------------------------------------------
+        allocation.setPayment(payment);
+        allocation.setOrder(order);
+        allocation.setRecordStatus(ACTIVE);
 
         PaymentAllocation savedAllocation =
-                paymentAllocationRepository.save(paymentAllocation);
-
-
-        // --------------------------------------------------------
-        // Entity → Response DTO
-        // --------------------------------------------------------
+                paymentAllocationRepository.save(allocation);
 
         return paymentAllocationMapper.toResponse(savedAllocation);
     }
 
-
-    // ============================================================
-    // READ ALL ACTIVE PAYMENT ALLOCATIONS
-    // ============================================================
-
+    @Transactional(readOnly = true)
     public List<PaymentAllocationSummaryResponse>
     getAllPaymentAllocations() {
 
         return paymentAllocationRepository.findAll()
                 .stream()
                 .filter(allocation ->
-                        "ACTIVE".equals(
-                                allocation.getRecordStatus()
-                        )
-                )
+                        ACTIVE.equals(allocation.getRecordStatus()))
                 .map(paymentAllocationMapper::toSummaryResponse)
                 .collect(Collectors.toList());
     }
 
-
-    // ============================================================
-    // READ ACTIVE PAYMENT ALLOCATION BY ID
-    // ============================================================
-
+    @Transactional(readOnly = true)
     public PaymentAllocationResponse getPaymentAllocationById(
             Integer paymentAllocationId) {
 
         PaymentAllocation allocation =
-                paymentAllocationRepository
-                        .findById(paymentAllocationId)
-                        .orElseThrow(() ->
-                                new ResourceNotFoundException(
-                                        "Payment Allocation not found with ID: "
-                                                + paymentAllocationId
-                                )
-                        );
+                paymentAllocationRepository.findById(paymentAllocationId)
+                        .orElseThrow(() -> new ResourceNotFoundException(
+                                "Payment Allocation not found with ID: "
+                                        + paymentAllocationId));
 
-
-        // --------------------------------------------------------
-        // Only ACTIVE allocation is visible
-        // --------------------------------------------------------
-
-        if (!"ACTIVE".equals(
-                allocation.getRecordStatus())) {
-
+        if (!ACTIVE.equals(allocation.getRecordStatus())) {
             throw new ResourceNotFoundException(
                     "Payment Allocation not found with ID: "
-                            + paymentAllocationId
-            );
+                            + paymentAllocationId);
         }
-
-
-        // --------------------------------------------------------
-        // Entity → Response DTO
-        // --------------------------------------------------------
 
         return paymentAllocationMapper.toResponse(allocation);
     }
 
-
-    // ============================================================
-    // UPDATE PAYMENT ALLOCATION
-    // ============================================================
-    //
-    // Protected:
-    // - paymentAllocationId
-    // - createdAt
-    // - recordStatus
-    //
-    // ============================================================
-
+    @Transactional
     public PaymentAllocationResponse updatePaymentAllocation(
             Integer paymentAllocationId,
             PaymentAllocationUpdateRequest request) {
 
-        // --------------------------------------------------------
-        // Find Existing Allocation
-        // --------------------------------------------------------
+        // Lock the allocation before reading its current state.
+        PaymentAllocation existing =
+                paymentAllocationRepository.findByIdForUpdate(paymentAllocationId)
+                        .orElseThrow(() -> new ResourceNotFoundException(
+                                "Payment Allocation not found with ID: "
+                                        + paymentAllocationId));
 
-        PaymentAllocation existingAllocation =
-                paymentAllocationRepository
-                        .findById(paymentAllocationId)
-                        .orElseThrow(() ->
-                                new ResourceNotFoundException(
-                                        "Payment Allocation not found with ID: "
-                                                + paymentAllocationId
-                                )
-                        );
-
-
-        // --------------------------------------------------------
-        // Only ACTIVE allocations can be updated
-        // --------------------------------------------------------
-
-        if (!"ACTIVE".equals(
-                existingAllocation.getRecordStatus())) {
-
+        if (!ACTIVE.equals(existing.getRecordStatus())) {
             throw new ResourceNotFoundException(
                     "Payment Allocation not found with ID: "
-                            + paymentAllocationId
-            );
+                            + paymentAllocationId);
         }
 
+        Integer requestedPaymentId = request.getPaymentId();
+        Integer requestedOrderId = request.getOrderId();
+        Integer existingOrderId = existing.getOrder().getOrderId();
 
-        // --------------------------------------------------------
-        // Fetch Payment
-        // --------------------------------------------------------
+        // Lock affected orders in ascending ID order to reduce deadlock risk.
+        List<Integer> orderIds = List.of(
+                        existingOrderId,
+                        requestedOrderId)
+                .stream()
+                .distinct()
+                .sorted(Comparator.naturalOrder())
+                .collect(Collectors.toList());
 
-        Integer paymentId = request.getPaymentId();
+        Order targetOrder = null;
 
-        Payment payment =
-                paymentRepository.findById(paymentId)
-                        .orElseThrow(() ->
-                                new ResourceNotFoundException(
-                                        "Payment not found with ID: "
-                                                + paymentId
-                                )
-                        );
+        for (Integer orderId : orderIds) {
+            Order lockedOrder = orderRepository.findByIdForUpdate(orderId)
+                    .orElseThrow(() -> new ResourceNotFoundException(
+                            "Order not found with ID: " + orderId));
 
+            if (Objects.equals(orderId, requestedOrderId)) {
+                targetOrder = lockedOrder;
+            }
+        }
 
-        // --------------------------------------------------------
-        // Payment must be ACTIVE
-        // --------------------------------------------------------
-
-        if (!"ACTIVE".equals(payment.getRecordStatus())) {
-
+        if (targetOrder == null) {
             throw new ResourceNotFoundException(
-                    "Payment not found with ID: " + paymentId
-            );
+                    "Order not found with ID: " + requestedOrderId);
         }
 
+        Integer existingPaymentId = existing.getPayment().getPaymentId();
 
-        // --------------------------------------------------------
-        // Fetch Order
-        // --------------------------------------------------------
+        // Lock affected payments in ascending ID order to reduce deadlock risk.
+        List<Integer> paymentIds = List.of(
+                        existingPaymentId,
+                        requestedPaymentId)
+                .stream()
+                .distinct()
+                .sorted(Comparator.naturalOrder())
+                .collect(Collectors.toList());
 
-        Integer orderId = request.getOrderId();
+        Payment payment = null;
 
-        Order order =
-                orderRepository.findById(orderId)
-                        .orElseThrow(() ->
-                                new ResourceNotFoundException(
-                                        "Order not found with ID: "
-                                                + orderId
-                                )
-                        );
+        for (Integer paymentId : paymentIds) {
+            Payment lockedPayment = paymentRepository.findByIdForUpdate(paymentId)
+                    .orElseThrow(() -> new ResourceNotFoundException(
+                            "Payment not found with ID: " + paymentId));
 
+            if (Objects.equals(paymentId, requestedPaymentId)) {
+                payment = lockedPayment;
+            }
+        }
 
-        // --------------------------------------------------------
-        // Order must be ACTIVE
-        // --------------------------------------------------------
-
-        if (!"ACTIVE".equals(order.getRecordStatus())) {
-
+        if (payment == null) {
             throw new ResourceNotFoundException(
-                    "Order not found with ID: " + orderId
-            );
+                    "Payment not found with ID: " + requestedPaymentId);
         }
 
+        validateActivePayment(payment);
+        validateActiveOrder(targetOrder);
+        validateSameCustomer(payment, targetOrder);
 
-        // --------------------------------------------------------
-        // Payment and Order must belong to same Customer
-        // --------------------------------------------------------
+        BigDecimal requestedAmount = request.getAllocatedAmount();
+        validateAllocationAmount(requestedAmount);
 
-        validateSameCustomer(payment, order);
+        Integer excludedPaymentAllocationId =
+                Objects.equals(
+                        existing.getPayment().getPaymentId(),
+                        requestedPaymentId)
+                        ? paymentAllocationId
+                        : null;
 
+        validatePaymentBalance(
+                payment,
+                requestedAmount,
+                excludedPaymentAllocationId);
 
-        // --------------------------------------------------------
-        // Validate Allocation Amount
-        // --------------------------------------------------------
+        Integer excludedOrderAllocationId =
+                Objects.equals(existingOrderId, requestedOrderId)
+                        ? paymentAllocationId
+                        : null;
 
-        validateAllocationAmount(
-                request.getAllocatedAmount()
-        );
+        validateOrderBalance(
+                targetOrder,
+                requestedAmount,
+                excludedOrderAllocationId);
 
+        // Use the update mapper for the update DTO.
+        paymentAllocationMapper.updateEntity(request, existing);
 
-        // --------------------------------------------------------
-        // Calculate Other ACTIVE Allocations
-        //
-        // Exclude the allocation currently being updated.
-        // --------------------------------------------------------
+        existing.setPayment(payment);
+        existing.setOrder(targetOrder);
 
-        BigDecimal otherAllocatedAmount =
-                paymentAllocationRepository.findAll()
-                        .stream()
-                        .filter(allocation ->
-                                allocation.getPayment() != null
-                                && allocation.getPayment()
-                                        .getPaymentId()
-                                        .equals(paymentId)
-                                && !allocation
-                                        .getPaymentAllocationId()
-                                        .equals(paymentAllocationId)
-                                && "ACTIVE".equals(
-                                        allocation.getRecordStatus()
-                                )
-                        )
-                        .map(PaymentAllocation::getAllocatedAmount)
-                        .filter(amount -> amount != null)
-                        .reduce(
-                                BigDecimal.ZERO,
-                                BigDecimal::add
-                        );
+        PaymentAllocation savedAllocation =
+                paymentAllocationRepository.save(existing);
 
-
-        // --------------------------------------------------------
-        // Calculate Remaining Payment Amount
-        // --------------------------------------------------------
-
-        BigDecimal remainingPaymentAmount =
-                payment.getTotalAmountReceived()
-                        .subtract(otherAllocatedAmount);
-
-
-        // --------------------------------------------------------
-        // Updated Allocation Cannot Exceed Balance
-        // --------------------------------------------------------
-
-        if (request.getAllocatedAmount()
-                .compareTo(remainingPaymentAmount) > 0) {
-
-            throw new IllegalArgumentException(
-                    "Allocated amount exceeds remaining payment amount. "
-                            + "Remaining amount available: "
-                            + remainingPaymentAmount
-            );
-        }
-
-
-        // --------------------------------------------------------
-        // Update Entity Using Mapper
-        // --------------------------------------------------------
-
-        paymentAllocationMapper.updateEntity(
-                request,
-                existingAllocation
-        );
-
-
-        // --------------------------------------------------------
-        // Set Managed Parent Entities
-        // --------------------------------------------------------
-
-        existingAllocation.setPayment(payment);
-        existingAllocation.setOrder(order);
-
-
-        // --------------------------------------------------------
-        // IMPORTANT:
-        // recordStatus remains ACTIVE
-        // createdAt remains unchanged
-        // --------------------------------------------------------
-
-
-        // --------------------------------------------------------
-        // Save
-        // --------------------------------------------------------
-
-        PaymentAllocation updatedAllocation =
-                paymentAllocationRepository.save(
-                        existingAllocation
-                );
-
-
-        // --------------------------------------------------------
-        // Entity → Response DTO
-        // --------------------------------------------------------
-
-        return paymentAllocationMapper.toResponse(
-                updatedAllocation
-        );
+        return paymentAllocationMapper.toResponse(savedAllocation);
     }
 
+    @Transactional
+    public void deletePaymentAllocation(Integer paymentAllocationId) {
 
-    // ============================================================
-    // SOFT DELETE PAYMENT ALLOCATION
-    // ============================================================
-    //
-    // ACTIVE → INACTIVE
-    //
-    // Valid ACTIVE ID → 200
-    // Already INACTIVE → 409
-    // Unknown ID → 404
-    //
-    // No physical DELETE.
-    //
-    // ============================================================
-
-    public void deletePaymentAllocation(
-            Integer paymentAllocationId) {
-
+        // Lock the allocation before reading its current state.
         PaymentAllocation allocation =
-                paymentAllocationRepository
-                        .findById(paymentAllocationId)
-                        .orElseThrow(() ->
-                                new ResourceNotFoundException(
-                                        "Payment Allocation not found with ID: "
-                                                + paymentAllocationId
-                                )
-                        );
+                paymentAllocationRepository.findByIdForUpdate(paymentAllocationId)
+                        .orElseThrow(() -> new ResourceNotFoundException(
+                                "Payment Allocation not found with ID: "
+                                        + paymentAllocationId));
 
-
-        // --------------------------------------------------------
-        // Already INACTIVE
-        // --------------------------------------------------------
-
-        if ("INACTIVE".equals(
-                allocation.getRecordStatus())) {
-
+        if (INACTIVE.equals(allocation.getRecordStatus())) {
             throw new DuplicateResourceException(
-                    "Payment Allocation already deleted with ID: "
-                            + paymentAllocationId
-            );
+                    "Payment Allocation is already inactive.");
         }
 
+        if (!ACTIVE.equals(allocation.getRecordStatus())) {
+            throw new ResourceNotFoundException(
+                    "Payment Allocation not found with ID: "
+                            + paymentAllocationId);
+        }
 
-        // --------------------------------------------------------
-        // Soft Delete
-        // --------------------------------------------------------
+        Integer orderId = allocation.getOrder().getOrderId();
+        Integer paymentId = allocation.getPayment().getPaymentId();
 
-        allocation.setRecordStatus("INACTIVE");
+        // Lock the order first, then the payment, consistent with allocation creation.
+        orderRepository.findByIdForUpdate(orderId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Order not found with ID: " + orderId));
 
+        paymentRepository.findByIdForUpdate(paymentId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Payment not found with ID: " + paymentId));
+
+        allocation.setRecordStatus(INACTIVE);
         paymentAllocationRepository.save(allocation);
     }
 
-
-    // ============================================================
-    // PRIVATE HELPER
-    // ============================================================
-    //
-    // Validate that Payment and Order belong to same Customer.
-    //
-    // ============================================================
-
-    private void validateSameCustomer(
+    private void validatePaymentBalance(
             Payment payment,
-            Order order) {
+            BigDecimal requestedAmount,
+            Integer excludedAllocationId) {
+
+        Integer paymentId = payment.getPaymentId();
+
+        BigDecimal paymentAmount = payment.getTotalAmountReceived();
+        if (paymentAmount == null) {
+            paymentAmount = BigDecimal.ZERO;
+        }
+
+        BigDecimal alreadyAllocated =
+                getActiveAllocatedAmountForPayment(
+                        paymentId, excludedAllocationId);
+
+        BigDecimal available =
+                paymentAmount.subtract(alreadyAllocated);
+
+        if (requestedAmount.compareTo(available) > 0) {
+            throw new IllegalArgumentException(
+                    "Allocation exceeds the remaining unallocated "
+                            + "amount of this payment. Available: "
+                            + available);
+        }
+    }
+
+    private void validateOrderBalance(
+            Order order,
+            BigDecimal requestedAmount,
+            Integer excludedAllocationId) {
+
+        // Calculate the order total from its active order items.
+        BigDecimal orderTotal = orderItemRepository
+                .findByOrderOrderIdAndRecordStatus(
+                        order.getOrderId(), ACTIVE)
+                .stream()
+                .filter(item -> item.getUnitSellingPrice() != null
+                        && item.getOrderedQuantity() != null)
+                .map(item -> item.getUnitSellingPrice().multiply(
+                        BigDecimal.valueOf(item.getOrderedQuantity())))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        BigDecimal alreadyAllocated =
+                getActiveAllocatedAmountForOrder(
+                        order.getOrderId(), excludedAllocationId);
+
+        BigDecimal outstanding =
+                orderTotal.subtract(alreadyAllocated);
+
+        if (outstanding.signum() < 0) {
+            outstanding = BigDecimal.ZERO;
+        }
+
+        if (requestedAmount.compareTo(outstanding) > 0) {
+            throw new IllegalArgumentException(
+                    "Allocation exceeds the order's outstanding balance. "
+                            + "Outstanding balance: " + outstanding);
+        }
+    }
+
+    private BigDecimal getActiveAllocatedAmountForPayment(
+            Integer paymentId,
+            Integer excludedAllocationId) {
+
+        return paymentAllocationRepository
+                .findByPaymentPaymentIdAndRecordStatus(paymentId, ACTIVE)
+                .stream()
+                .filter(allocation ->
+                        excludedAllocationId == null
+                                || !Objects.equals(
+                                        allocation.getPaymentAllocationId(),
+                                        excludedAllocationId))
+                .map(PaymentAllocation::getAllocatedAmount)
+                .filter(Objects::nonNull)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    private BigDecimal getActiveAllocatedAmountForOrder(
+            Integer orderId,
+            Integer excludedAllocationId) {
+
+        return paymentAllocationRepository
+                .findByOrderOrderIdAndRecordStatus(orderId, ACTIVE)
+                .stream()
+                .filter(allocation ->
+                        excludedAllocationId == null
+                                || !Objects.equals(
+                                        allocation.getPaymentAllocationId(),
+                                        excludedAllocationId))
+                .map(PaymentAllocation::getAllocatedAmount)
+                .filter(Objects::nonNull)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    private void validateSameCustomer(Payment payment, Order order) {
 
         if (payment.getCustomer() == null
                 || order.getCustomer() == null
-                || payment.getCustomer().getCustomerId() == null
-                || order.getCustomer().getCustomerId() == null
-                || !payment.getCustomer()
-                        .getCustomerId()
-                        .equals(
-                                order.getCustomer()
-                                        .getCustomerId()
-                        )) {
+                || !Objects.equals(
+                        payment.getCustomer().getCustomerId(),
+                        order.getCustomer().getCustomerId())) {
 
             throw new IllegalArgumentException(
-                    "Payment and Order must belong to the same customer"
-            );
+                    "Payment and Order must belong to the same customer.");
         }
     }
 
+    private void validateAllocationAmount(BigDecimal amount) {
 
-    // ============================================================
-    // PRIVATE HELPER
-    // ============================================================
-    //
-    // Validate allocated amount.
-    //
-    // ============================================================
-
-    private void validateAllocationAmount(
-            BigDecimal allocatedAmount) {
-
-        if (allocatedAmount == null
-                || allocatedAmount.compareTo(
-                        BigDecimal.ZERO
-                ) <= 0) {
-
+        if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException(
-                    "Allocated amount must be greater than 0"
-            );
+                    "Allocated amount must be greater than zero.");
         }
     }
 
+    private void validateActivePayment(Payment payment) {
 
-    // ============================================================
-    // PRIVATE HELPER
-    // ============================================================
-    //
-    // Calculate total ACTIVE allocations for a Payment.
-    //
-    // ============================================================
+        if (!ACTIVE.equals(payment.getRecordStatus())) {
+            throw new IllegalArgumentException(
+                    "Cannot allocate an inactive payment.");
+        }
+    }
 
-    private BigDecimal getActiveAllocatedAmountForPayment(
-            Integer paymentId) {
+    private void validateActiveOrder(Order order) {
 
-        return paymentAllocationRepository.findAll()
-                .stream()
-                .filter(allocation ->
-                        allocation.getPayment() != null
-                        && allocation.getPayment()
-                                .getPaymentId()
-                                .equals(paymentId)
-                        && "ACTIVE".equals(
-                                allocation.getRecordStatus()
-                        )
-                )
-                .map(PaymentAllocation::getAllocatedAmount)
-                .filter(amount -> amount != null)
-                .reduce(
-                        BigDecimal.ZERO,
-                        BigDecimal::add
-                );
+        if (!ACTIVE.equals(order.getRecordStatus())) {
+            throw new IllegalArgumentException(
+                    "Cannot allocate a payment to an inactive order.");
+        }
     }
 }

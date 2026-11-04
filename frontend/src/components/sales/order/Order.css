@@ -165,8 +165,6 @@
    ------------------------------------------------------------ */
 
 .order-page .fld {
-    display: flex;
-    flex-direction: column;
     gap: 6px;
     min-width: 0;
 }
@@ -232,15 +230,11 @@
 }
 
 .order-page .form-grid {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
     width: 100%;
 }
 
-.order-page .form-grid .f-full {
-    grid-column: 1 / -1;
-}
 
 /* ------------------------------------------------------------
    4. ORDER LIST TABLE
@@ -451,8 +445,6 @@
    ------------------------------------------------------------ */
 
 .order-page .badge {
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
     max-width: 100%;
     padding: 5px 9px;

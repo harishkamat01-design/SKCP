@@ -78,5 +78,20 @@ public class GlobalExceptionHandler
                 .status(HttpStatus.UNAUTHORIZED)
                 .body(response);
         }
+
+        @ExceptionHandler(IllegalArgumentException.class)
+        public ResponseEntity<ApiErrorResponse> handleIllegalArgumentException(
+                IllegalArgumentException ex
+        )
+        {
+            ApiErrorResponse response = ApiErrorResponse.failure(
+                    ex.getMessage(),
+                    "INVALID_ARGUMENT"
+            );
+
+            return ResponseEntity
+                    .status(HttpStatus.BAD_REQUEST)
+                    .body(response);
+        }
     
 }

@@ -37,6 +37,9 @@ public class PaymentCreateRequest {
 
     private String remarks;
 
+    /** Optional order to allocate this payment to during creation. */
+    private Integer orderId;
+
     // ==========================
     // Default Constructor
     // ==========================
@@ -94,6 +97,14 @@ public class PaymentCreateRequest {
 
     public void setReceivedBy(String receivedBy) {
         this.receivedBy = receivedBy;
+    }
+
+    public Integer getOrderId() {
+        return orderId;
+    }
+
+    public void setOrderId(Integer orderId) {
+        this.orderId = orderId;
     }
 
     public String getRemarks() {
