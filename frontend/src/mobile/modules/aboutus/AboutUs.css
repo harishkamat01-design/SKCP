@@ -1,0 +1,559 @@
+
+/* =========================================================
+   SKCP MOBILE ABOUT US
+   Mobile-specific styles. Does not modify desktop About Us.
+========================================================= */
+
+.skcp-mobile-about-us {
+  --mabout-text: #263238;
+  --mabout-muted: #68747c;
+  --mabout-card: #ffffff;
+  --mabout-border: #e4e8eb;
+  --mabout-accent: #c49a35;
+  --mabout-green-tint: #eaf3ec;
+  --mabout-blue-tint: #edf2fa;
+  --mabout-beige-tint: #f5ede2;
+  --mabout-lavender-tint: #f1eaf5;
+
+  width: 100%;
+  min-width: 0;
+  padding: 0 0 20px;
+  color: var(--mabout-text);
+  font-family:
+    Inter,
+    "Segoe UI",
+    Roboto,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  box-sizing: border-box;
+}
+
+.skcp-mobile-about-us *,
+.skcp-mobile-about-us *::before,
+.skcp-mobile-about-us *::after {
+  box-sizing: border-box;
+}
+
+/* Dark theme */
+
+.app.dark .skcp-mobile-about-us {
+  --mabout-text: #e8edf2;
+  --mabout-muted: #aab5c0;
+  --mabout-card: #202a35;
+  --mabout-border: #394653;
+  --mabout-green-tint: #253b32;
+  --mabout-blue-tint: #27364d;
+  --mabout-beige-tint: #40372e;
+  --mabout-lavender-tint: #382f43;
+}
+
+/* =========================================================
+   COMPANY HEADER
+========================================================= */
+
+.skcp-mobile-about-us .mabout-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  margin-bottom: 14px;
+  padding: 16px;
+  background: var(--mabout-card);
+  border: 1px solid var(--mabout-border);
+  border-radius: 13px;
+}
+
+.skcp-mobile-about-us .mabout-header-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid var(--mabout-border);
+  border-radius: 11px;
+}
+
+.skcp-mobile-about-us .mabout-header-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.skcp-mobile-about-us .mabout-header-copy {
+  width: 100%;
+  min-width: 0;
+}
+
+.skcp-mobile-about-us .mabout-eyebrow {
+  margin: 0 0 7px;
+  color: var(--mabout-accent);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.07em;
+  line-height: 1.5;
+}
+
+.skcp-mobile-about-us .mabout-header h1 {
+  margin: 0;
+  color: var(--mabout-text);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+
+.skcp-mobile-about-us .mabout-tagline {
+  margin: 7px 0 0;
+  color: var(--mabout-muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.skcp-mobile-about-us .mabout-intro {
+  margin: 9px 0 0;
+  color: var(--mabout-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   SECTION CONTAINERS AND HEADINGS
+========================================================= */
+
+.skcp-mobile-about-us .mabout-section {
+  min-width: 0;
+  margin-bottom: 14px;
+  padding: 15px;
+  background: var(--mabout-card);
+  border: 1px solid var(--mabout-border);
+  border-radius: 12px;
+}
+
+.skcp-mobile-about-us .mabout-section-heading {
+  min-width: 0;
+  margin-bottom: 12px;
+}
+
+.skcp-mobile-about-us .mabout-section-kicker {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--mabout-muted);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  line-height: 1.5;
+}
+
+.skcp-mobile-about-us .mabout-section-heading h2 {
+  margin: 0;
+  color: var(--mabout-text);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+}
+
+.skcp-mobile-about-us .mabout-section-heading p {
+  margin: 5px 0 0;
+  color: var(--mabout-muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+/* =========================================================
+   BUSINESS HIGHLIGHTS
+========================================================= */
+
+.skcp-mobile-about-us .mabout-highlights {
+  background: var(--mabout-green-tint);
+}
+
+.skcp-mobile-about-us .mabout-highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.skcp-mobile-about-us .mabout-highlight-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 78px;
+  padding: 12px;
+  background: var(--mabout-card);
+  border: 1px solid var(--mabout-border);
+  border-radius: 10px;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.skcp-mobile-about-us .mabout-highlight-value {
+  color: var(--mabout-text);
+  font-size: clamp(17px, 5vw, 20px);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.skcp-mobile-about-us .mabout-highlight-label {
+  margin-top: 5px;
+  color: var(--mabout-muted);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* =========================================================
+   PRODUCTS AND STANDARDS
+========================================================= */
+
+.skcp-mobile-about-us .mabout-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.skcp-mobile-about-us .mabout-product-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 125px;
+  padding: 12px 8px;
+  background: var(--mabout-blue-tint);
+  border: 1px solid var(--mabout-border);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.skcp-mobile-about-us .mabout-product-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 7px;
+  background: var(--mabout-card);
+  border: 1px solid var(--mabout-border);
+  border-radius: 9px;
+  font-size: 20px;
+}
+
+.skcp-mobile-about-us .mabout-product-size {
+  color: var(--mabout-text);
+  font-size: 19px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.skcp-mobile-about-us .mabout-product-name {
+  margin-top: 4px;
+  color: var(--mabout-muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.skcp-mobile-about-us .mabout-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.skcp-mobile-about-us .mabout-detail-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 12px;
+  background: var(--mabout-beige-tint);
+  border: 1px solid var(--mabout-border);
+  border-radius: 9px;
+}
+
+.skcp-mobile-about-us .mabout-detail-card strong {
+  color: var(--mabout-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.skcp-mobile-about-us .mabout-detail-card span {
+  color: var(--mabout-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   TEAM
+========================================================= */
+
+.skcp-mobile-about-us .mabout-team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.skcp-mobile-about-us .mabout-team-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 14px 9px;
+  background: var(--mabout-card);
+  border: 1px solid var(--mabout-border);
+  border-radius: 10px;
+  text-align: center;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.skcp-mobile-about-us .mabout-team-photo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  background: var(--mabout-blue-tint);
+  border: 1px solid var(--mabout-border);
+  border-radius: 50%;
+}
+
+.skcp-mobile-about-us .mabout-team-photo img {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.skcp-mobile-about-us .mabout-team-fallback {
+  color: var(--mabout-muted);
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.skcp-mobile-about-us .mabout-team-name {
+  width: 100%;
+  color: var(--mabout-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.skcp-mobile-about-us .mabout-team-role {
+  margin-top: 5px;
+  color: var(--mabout-muted);
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   VISION AND MISSION
+========================================================= */
+
+.skcp-mobile-about-us .mabout-purpose-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.skcp-mobile-about-us .mabout-purpose-card {
+  margin-bottom: 0;
+  background: var(--mabout-lavender-tint);
+}
+
+.skcp-mobile-about-us .mabout-purpose-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 10px;
+  background: var(--mabout-card);
+  border: 1px solid var(--mabout-border);
+  border-radius: 9px;
+  font-size: 20px;
+}
+
+.skcp-mobile-about-us .mabout-purpose-card .mabout-section-heading {
+  margin-bottom: 9px;
+}
+
+.skcp-mobile-about-us .mabout-purpose-card > p {
+  margin: 0;
+  color: var(--mabout-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   VALUES
+========================================================= */
+
+.skcp-mobile-about-us .mabout-values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.skcp-mobile-about-us .mabout-value-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 130px;
+  padding: 13px 8px;
+  background: var(--mabout-green-tint);
+  border: 1px solid var(--mabout-border);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.skcp-mobile-about-us .mabout-value-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 9px;
+  background: var(--mabout-card);
+  border: 1px solid var(--mabout-border);
+  border-radius: 9px;
+  font-size: 20px;
+}
+
+.skcp-mobile-about-us .mabout-value-card h3 {
+  margin: 0;
+  color: var(--mabout-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.skcp-mobile-about-us .mabout-value-card p {
+  margin: 5px 0 0;
+  color: var(--mabout-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   LOCATION AND CONTACT
+========================================================= */
+
+.skcp-mobile-about-us .mabout-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+}
+
+.skcp-mobile-about-us .mabout-contact-card {
+  min-width: 0;
+  padding: 13px;
+  background: var(--mabout-card);
+  border: 1px solid var(--mabout-border);
+  border-radius: 10px;
+}
+
+.skcp-mobile-about-us .mabout-contact-card h3 {
+  margin: 0 0 8px;
+  color: var(--mabout-text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.skcp-mobile-about-us .mabout-contact-lines {
+  color: var(--mabout-muted);
+  font-size: 11px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.skcp-mobile-about-us .mabout-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin-top: 5px;
+  color: var(--about-muted);
+  font-size: 10px;
+  line-height: 1;
+}
+
+/* =========================================================
+   SMALL SCREENS
+========================================================= */
+
+@media (max-width: 360px) {
+  .skcp-mobile-about-us .mabout-section {
+    padding: 12px;
+  }
+
+  .skcp-mobile-about-us .mabout-header {
+    padding: 13px;
+  }
+
+  .skcp-mobile-about-us .mabout-highlight-card {
+    padding: 10px;
+  }
+
+  .skcp-mobile-about-us .mabout-highlight-value {
+    font-size: 17px;
+  }
+
+  .skcp-mobile-about-us .mabout-team-card {
+    padding: 12px 7px;
+  }
+
+  .skcp-mobile-about-us .mabout-team-name {
+    font-size: 10.5px;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .skcp-mobile-about-us .mabout-highlight-card,
+  .skcp-mobile-about-us .mabout-team-card {
+    transition: none;
+  }
+
+  .skcp-mobile-about-us .mabout-highlight-card:hover,
+  .skcp-mobile-about-us .mabout-team-card:hover {
+    transform: none;
+  }
+}

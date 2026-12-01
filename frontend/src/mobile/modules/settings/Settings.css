@@ -1,0 +1,361 @@
+
+/* =========================================================
+   SKCP MOBILE SETTINGS
+   Mobile-first styling.
+   Fully scoped to Mobile Settings.
+========================================================= */
+
+.skcp-mobile-settings {
+  --msettings-text: #263238;
+  --msettings-muted: #68747c;
+  --msettings-card: #ffffff;
+  --msettings-border: #e4e8eb;
+  --msettings-accent: #c49a35;
+  --msettings-tint: #edf2fa;
+  --msettings-success: #247548;
+  --msettings-success-bg: #eaf5ed;
+  --msettings-input-bg: #ffffff;
+
+  width: 100%;
+  min-width: 0;
+  padding: 0 0 20px;
+  color: var(--msettings-text);
+  font-family: Inter, "Segoe UI", Roboto, -apple-system,
+    BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  box-sizing: border-box;
+}
+
+.app.dark .skcp-mobile-settings {
+  --msettings-text: #e8edf2;
+  --msettings-muted: #aab5c0;
+  --msettings-card: #202a35;
+  --msettings-border: #394653;
+  --msettings-tint: #27364d;
+  --msettings-success: #8ed5a8;
+  --msettings-success-bg: #253b32;
+  --msettings-input-bg: #202a35;
+}
+
+/* Header */
+
+.skcp-mobile-settings .msettings-header {
+  min-width: 0;
+  margin-bottom: 12px;
+  padding: 17px 16px;
+  background: var(--msettings-card);
+  border: 1px solid var(--msettings-border);
+  border-radius: 13px;
+}
+
+.skcp-mobile-settings .msettings-eyebrow {
+  margin-bottom: 6px;
+  color: var(--msettings-accent);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.skcp-mobile-settings .msettings-header h2 {
+  margin: 0;
+  color: var(--msettings-text);
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+}
+
+.skcp-mobile-settings .msettings-header p {
+  margin: 6px 0 0;
+  color: var(--msettings-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Cards */
+
+.skcp-mobile-settings .msettings-card {
+  min-width: 0;
+  margin-bottom: 12px;
+  padding: 16px;
+  background: var(--msettings-card);
+  border: 1px solid var(--msettings-border);
+  border-radius: 13px;
+  box-sizing: border-box;
+}
+
+.skcp-mobile-settings .msettings-card-heading {
+  margin-bottom: 16px;
+}
+
+.skcp-mobile-settings .msettings-card-heading h2 {
+  margin: 0;
+  color: var(--msettings-text);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+}
+
+.skcp-mobile-settings .msettings-card-heading p {
+  margin: 4px 0 0;
+  color: var(--msettings-muted);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+/* Form fields */
+
+.skcp-mobile-settings .msettings-form-grid,
+.skcp-mobile-settings .msettings-pricing-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+}
+
+.skcp-mobile-settings .msettings-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.skcp-mobile-settings .msettings-field label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--msettings-text);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.skcp-mobile-settings .msettings-field input,
+.skcp-mobile-settings .msettings-field select,
+.skcp-mobile-settings .msettings-field textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 11px;
+  color: var(--msettings-text);
+  background: var(--msettings-input-bg);
+  border: 1px solid var(--msettings-border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.45;
+  transition: border-color 150ms ease;
+}
+
+.skcp-mobile-settings .msettings-field textarea {
+  min-height: 62px;
+  resize: vertical;
+}
+
+.skcp-mobile-settings .msettings-field input::placeholder {
+  color: var(--msettings-muted);
+  opacity: 0.8;
+}
+
+.skcp-mobile-settings .msettings-field input[readonly],
+.skcp-mobile-settings .msettings-field textarea[readonly] {
+  color: var(--msettings-muted);
+  background: var(--msettings-tint);
+  cursor: default;
+}
+
+.skcp-mobile-settings .msettings-field input:focus,
+.skcp-mobile-settings .msettings-field select:focus,
+.skcp-mobile-settings .msettings-field textarea:focus {
+  outline: none;
+  border-color: var(--msettings-accent);
+}
+
+.skcp-mobile-settings .msettings-field input:focus-visible,
+.skcp-mobile-settings .msettings-field select:focus-visible,
+.skcp-mobile-settings .msettings-field textarea:focus-visible {
+  outline: 2px solid var(--msettings-accent);
+  outline-offset: 2px;
+}
+
+/* Save button */
+
+.skcp-mobile-settings .msettings-button-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.skcp-mobile-settings .msettings-save-button {
+  min-width: 82px;
+  min-height: 40px;
+  padding: 9px 18px;
+  color: #ffffff;
+  background: #315b91;
+  border: 1px solid #315b91;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    filter 150ms ease,
+    transform 150ms ease;
+}
+
+.skcp-mobile-settings .msettings-save-button:hover {
+  filter: brightness(1.08);
+}
+
+.skcp-mobile-settings .msettings-save-button:active {
+  transform: scale(0.98);
+}
+
+.skcp-mobile-settings .msettings-save-button:focus-visible {
+  outline: 2px solid var(--msettings-accent);
+  outline-offset: 3px;
+}
+
+/* Save feedback */
+
+.skcp-mobile-settings .msettings-feedback {
+  margin-top: 12px;
+  padding: 11px 12px;
+  color: var(--msettings-success);
+  background: var(--msettings-success-bg);
+  border: 1px solid var(--msettings-border);
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Preference rows */
+
+.skcp-mobile-settings .msettings-preferences {
+  min-width: 0;
+}
+
+.skcp-mobile-settings .msettings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--msettings-border);
+}
+
+.skcp-mobile-settings .msettings-row:first-child {
+  padding-top: 0;
+}
+
+.skcp-mobile-settings .msettings-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.skcp-mobile-settings .msettings-row-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.skcp-mobile-settings .msettings-row-label {
+  color: var(--msettings-text);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.skcp-mobile-settings .msettings-row-description {
+  margin-top: 4px;
+  color: var(--msettings-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Toggle buttons */
+
+.skcp-mobile-settings .msettings-toggle {
+  display: inline-flex;
+  flex: 0 0 52px;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  min-height: 32px;
+  padding: 5px 9px;
+  color: var(--msettings-muted);
+  background: var(--msettings-tint);
+  border: 1px solid var(--msettings-border);
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.skcp-mobile-settings .msettings-toggle.is-on {
+  color: var(--msettings-success);
+  background: var(--msettings-success-bg);
+  border-color: var(--msettings-success);
+}
+
+.skcp-mobile-settings .msettings-toggle:focus-visible {
+  outline: 2px solid var(--msettings-accent);
+  outline-offset: 3px;
+}
+
+/* Footer */
+
+.skcp-mobile-settings .msettings-footer {
+  padding: 12px 8px 4px;
+  color: var(--msettings-muted);
+  font-size: 9px;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+/* Small mobile screens */
+
+@media (max-width: 360px) {
+  .skcp-mobile-settings .msettings-header,
+  .skcp-mobile-settings .msettings-card {
+    padding: 13px;
+  }
+
+  .skcp-mobile-settings .msettings-row {
+    gap: 8px;
+  }
+
+  .skcp-mobile-settings .msettings-row-label {
+    font-size: 11px;
+  }
+
+  .skcp-mobile-settings .msettings-toggle {
+    flex-basis: 48px;
+    min-width: 48px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .skcp-mobile-settings .msettings-field input,
+  .skcp-mobile-settings .msettings-field select,
+  .skcp-mobile-settings .msettings-field textarea,
+  .skcp-mobile-settings .msettings-save-button,
+  .skcp-mobile-settings .msettings-toggle {
+    transition: none;
+  }
+}

@@ -21,7 +21,21 @@ import DeliveryModule from "./modules/delivery/DeliveryModule";
 import PaymentModule from "./modules/payment/PaymentModule";
 import PaymentAllocationModule from "./modules/paymentallocation/PaymentAllocationModule";
 
+import Dashboard from "./modules/dashboard/Dashboard";
+import Settings from "./modules/settings/Settings";
+import AboutUs from "./modules/aboutus/AboutUs";
+import Reports from "./modules/reports/Reports";
+import Statements from "./modules/statements/Statements";
+
 import "./styles/MobileApp.css";
+
+const SECTION_TITLES = {
+  dashboard: "Dashboard",
+  settings: "Settings",
+  reports: "SKCP Reports",
+  statements: "Statements",
+  "about-us": "About Us",
+};
 
 function getUserProfile() {
   const username = (sessionStorage.getItem("skcp_user") || "").trim();
@@ -166,11 +180,13 @@ function MobileApp() {
   const isHome = !selectedCategory && !selectedSection;
 
   const pageTitle = selectedSection
-    ? activeModule?.[0] ?? "Mobile Module"
+    ? activeModule?.[0] ??
+      SECTION_TITLES[selectedSection] ??
+      "Mobile Module"
     : activeCategory?.title ?? "SKCP Mobile";
 
   const pageSubtitle = selectedSection
-    ? activeCategory?.title ?? "Mobile Module"
+    ? activeCategory?.title ?? "Application"
     : activeCategory
       ? "Select a module"
       : "Business Management";
@@ -182,7 +198,7 @@ function MobileApp() {
   const userProfile = getUserProfile();
 
   return (
-    <div className={`mobile-app${isDark ? " dark" : ""}`}>
+    <div className={`mobile-app${isDark ? " dark app" : ""}`}>
       {!isAuthenticated ? (
         <Login
           onLogin={handleLogin}
@@ -261,6 +277,28 @@ function MobileApp() {
             </section>
           )}
 
+          {/* About Us Module */}
+          {selectedSection === "about-us" && <AboutUs />}
+
+          {/* Dashboard Module */}
+          {selectedSection === "dashboard" && (
+            <Dashboard onNavigate={handleNavigate} />
+          )}
+
+          {/* Settings Module */}
+          {selectedSection === "settings" && (
+            <Settings
+              isDark={isDark}
+              setIsDark={setIsDark}
+            />
+          )}
+
+          {/* Reports Module */}
+          {selectedSection === "reports" && <Reports />}
+
+          {/* Statements Module */}
+          {selectedSection === "statements" && <Statements />}
+
           {/* Customer Module */}
           {selectedSection === "customer" && <CustomerModule />}
 
@@ -317,6 +355,9 @@ function MobileApp() {
 
           {/* Placeholder for modules not implemented yet */}
           {selectedSection &&
+            selectedSection !== "about-us" &&
+            selectedSection !== "dashboard" &&
+            selectedSection !== "settings" &&
             selectedSection !== "customer" &&
             selectedSection !== "supplier" &&
             selectedSection !== "product" &&
@@ -332,6 +373,8 @@ function MobileApp() {
             selectedSection !== "order" &&
             selectedSection !== "delivery" &&
             selectedSection !== "payment" &&
+            selectedSection !== "reports" &&
+            selectedSection !== "statements" &&
             selectedSection !== "payment-allocation" && (
               <section className="mobile-module-placeholder">
                 <div
@@ -341,7 +384,11 @@ function MobileApp() {
                   {">"}
                 </div>
 
-                <h2>{activeModule?.[0] ?? "Mobile Module"}</h2>
+                <h2>
+                  {activeModule?.[0] ??
+                    SECTION_TITLES[selectedSection] ??
+                    "Mobile Module"}
+                </h2>
 
                 <p>
                   This mobile screen will be implemented in its respective
@@ -353,7 +400,7 @@ function MobileApp() {
                   className="mobile-app-home-button"
                   onClick={handleBack}
                 >
-                  Back to {activeCategory?.title ?? "Category"}
+                  Back to {activeCategory?.title ?? "Home"}
                 </button>
               </section>
             )}

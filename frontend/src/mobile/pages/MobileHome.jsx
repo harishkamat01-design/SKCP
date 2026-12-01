@@ -84,7 +84,7 @@ export const categories = [
       ["SKCP Reports", "reports"],
       ["Statements", "statements"],
       ["Settings", "settings"],
-      ["About Us", "about"],
+      ["About Us", "about-us"],
     ],
   },
 ];

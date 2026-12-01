@@ -1,0 +1,563 @@
+
+/* ============================================================
+   SKCP MOBILE DASHBOARD — BUSINESS CONTROL CENTRE
+   Mobile-specific styles only.
+   Desktop Dashboard styles remain untouched.
+   ============================================================ */
+
+
+/* ============================================================
+   01. ROOT AND THEME VARIABLES
+   ============================================================ */
+
+.skcp-mobile-dashboard {
+    --mdcc-text: #253247;
+    --mdcc-muted: #667085;
+
+    --mdcc-card-bg: #ffffff;
+    --mdcc-card-border: #d8dee8;
+
+    --mdcc-action-bg: #ffffff;
+    --mdcc-action-border: #d6dce5;
+
+    --mdcc-blue-bg: #f0f6ff;
+    --mdcc-blue-border: #b8d0f4;
+
+    --mdcc-green-bg: #f0f8f0;
+    --mdcc-green-border: #b9d8bb;
+
+    --mdcc-cream-bg: #fff9ec;
+    --mdcc-cream-border: #e8d5a8;
+
+    --mdcc-lavender-bg: #f6f1ff;
+    --mdcc-lavender-border: #d5c4f0;
+
+    --mdcc-gold: #b8860b;
+
+    width: 100%;
+    min-width: 0;
+    padding: 0 0 16px;
+
+    color: var(--mdcc-text);
+
+    font-family:
+        Inter,
+        "Segoe UI",
+        Roboto,
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    box-sizing: border-box;
+}
+
+.skcp-mobile-dashboard *,
+.skcp-mobile-dashboard *::before,
+.skcp-mobile-dashboard *::after {
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   02. DASHBOARD HEADER
+   ============================================================ */
+
+.skcp-mobile-dashboard .mdcc-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 18px;
+    margin-bottom: 16px;
+
+    background: var(--mdcc-card-bg);
+    border: 1px solid var(--mdcc-card-border);
+    border-radius: 14px;
+
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.skcp-mobile-dashboard .mdcc-header-copy {
+    min-width: 0;
+}
+
+.skcp-mobile-dashboard .mdcc-eyebrow {
+    margin: 0 0 7px;
+
+    color: var(--mdcc-gold);
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.skcp-mobile-dashboard .mdcc-header h1 {
+    margin: 0;
+
+    color: var(--mdcc-text);
+
+    font-size: 23px;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.skcp-mobile-dashboard .mdcc-subtitle {
+    margin: 7px 0 0;
+
+    color: var(--mdcc-muted);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   03. DATE DISPLAY
+   ============================================================ */
+
+.skcp-mobile-dashboard .mdcc-date {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 10px 12px;
+
+    background: var(--mdcc-blue-bg);
+    border: 1px solid var(--mdcc-blue-border);
+    border-radius: 10px;
+
+    text-align: left;
+}
+
+.skcp-mobile-dashboard .mdcc-date-label {
+    color: var(--mdcc-muted);
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.skcp-mobile-dashboard .mdcc-date strong {
+    color: var(--mdcc-text);
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.skcp-mobile-dashboard .mdcc-date-note {
+    color: var(--mdcc-muted);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   04. COMMON SECTION CARDS
+   ============================================================ */
+
+.skcp-mobile-dashboard .mdcc-section {
+    width: 100%;
+    min-width: 0;
+
+    margin-bottom: 16px;
+    padding: 16px;
+
+    background: var(--mdcc-card-bg);
+    border: 1px solid var(--mdcc-card-border);
+    border-radius: 14px;
+
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.skcp-mobile-dashboard .mdcc-section-heading {
+    min-width: 0;
+}
+
+.skcp-mobile-dashboard .mdcc-section-heading h2 {
+    margin: 0;
+
+    color: var(--mdcc-text);
+
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.skcp-mobile-dashboard .mdcc-section-heading p {
+    margin: 6px 0 0;
+
+    color: var(--mdcc-muted);
+
+    font-size: 12px;
+    line-height: 1.55;
+
+    overflow-wrap: anywhere;
+}
+
+.skcp-mobile-dashboard .mdcc-section-kicker {
+    display: block;
+
+    margin: 0 0 7px;
+
+    color: var(--mdcc-muted);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   05. DAILY WORK — LIGHT BLUE
+   ============================================================ */
+
+.skcp-mobile-dashboard .mdcc-section-daily {
+    background: var(--mdcc-blue-bg);
+    border-color: var(--mdcc-blue-border);
+}
+
+
+/* ============================================================
+   06. SALES & CUSTOMER ORDERS — LIGHT GREEN
+   ============================================================ */
+
+.skcp-mobile-dashboard .mdcc-section-sales {
+    background: var(--mdcc-green-bg);
+    border-color: var(--mdcc-green-border);
+}
+
+
+/* ============================================================
+   07. PURCHASE & STOCK — LIGHT CREAM
+   ============================================================ */
+
+.skcp-mobile-dashboard .mdcc-section-stock {
+    background: var(--mdcc-cream-bg);
+    border-color: var(--mdcc-cream-border);
+}
+
+
+/* ============================================================
+   08. QUICK ACCESS — LIGHT LAVENDER
+   ============================================================ */
+
+.skcp-mobile-dashboard .mdcc-section-quick {
+    background: var(--mdcc-lavender-bg);
+    border-color: var(--mdcc-lavender-border);
+}
+
+
+/* ============================================================
+   09. ACTION GRID
+   ============================================================ */
+
+.skcp-mobile-dashboard .mdcc-action-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin-top: 14px;
+}
+
+.skcp-mobile-dashboard .mdcc-daily-grid {
+    margin-top: 14px;
+}
+
+
+/* ============================================================
+   10. ACTION BUTTONS
+   ============================================================ */
+
+.skcp-mobile-dashboard .mdcc-action {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 68px;
+
+    padding: 12px;
+
+    color: var(--mdcc-text);
+    background: var(--mdcc-action-bg);
+
+    border: 0;
+    border-radius: 11px;
+
+    box-shadow: none;
+
+    font-family: inherit;
+    font-size: inherit;
+
+    text-align: left;
+    text-decoration: none;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.skcp-mobile-dashboard .mdcc-action:hover {
+    color: var(--mdcc-text);
+    background: var(--mdcc-action-bg);
+}
+
+.skcp-mobile-dashboard .mdcc-action:active {
+    transform: scale(0.99);
+}
+
+.skcp-mobile-dashboard .mdcc-action:focus-visible {
+    outline: 2px solid var(--mdcc-gold);
+    outline-offset: 3px;
+}
+
+
+/* ============================================================
+   11. ACTION ICONS
+   ============================================================ */
+
+.skcp-mobile-dashboard .mdcc-action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+
+    color: var(--mdcc-text);
+    background: #f3f5f8;
+
+    border: 0;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 19px;
+    line-height: 1;
+}
+
+
+/* ============================================================
+   12. ACTION CONTENT
+   ============================================================ */
+
+.skcp-mobile-dashboard .mdcc-action-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    flex: 1;
+    min-width: 0;
+    gap: 3px;
+
+    font-family: inherit;
+}
+
+.skcp-mobile-dashboard .mdcc-action-content strong {
+    display: block;
+    width: 100%;
+
+    margin: 0;
+
+    color: var(--mdcc-text);
+
+    font-size: 13px;
+    font-weight: 750;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.skcp-mobile-dashboard .mdcc-action-content > span {
+    display: block;
+    width: 100%;
+
+    color: var(--mdcc-muted);
+
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.45;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   13. ACTION ARROWS
+   ============================================================ */
+
+.skcp-mobile-dashboard .mdcc-action-arrow {
+    flex-shrink: 0;
+    align-self: center;
+
+    margin-left: auto;
+
+    color: var(--mdcc-muted);
+
+    font-size: 18px;
+    line-height: 1;
+}
+
+
+/* ============================================================
+   14. FOOTER
+   ============================================================ */
+
+.skcp-mobile-dashboard .mdcc-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    width: 100%;
+
+    margin: 4px 0 0;
+    padding: 12px 4px;
+
+    color: var(--mdcc-muted);
+
+    font-size: 11px;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+
+/* ============================================================
+   15. DARK MODE
+   ============================================================ */
+
+.app.dark .skcp-mobile-dashboard {
+    --mdcc-text: #e5eaf2;
+    --mdcc-muted: #a7b1c2;
+
+    --mdcc-card-bg: #202733;
+    --mdcc-card-border: #3a4555;
+
+    --mdcc-action-bg: #252e3b;
+    --mdcc-action-border: #465366;
+
+    --mdcc-blue-bg: #202d40;
+    --mdcc-blue-border: #405b7e;
+
+    --mdcc-green-bg: #20352e;
+    --mdcc-green-border: #416b56;
+
+    --mdcc-cream-bg: #383226;
+    --mdcc-cream-border: #746344;
+
+    --mdcc-lavender-bg: #302a40;
+    --mdcc-lavender-border: #655582;
+
+    --mdcc-gold: #e0b64f;
+}
+
+.app.dark .skcp-mobile-dashboard .mdcc-header,
+.app.dark .skcp-mobile-dashboard .mdcc-section {
+    box-shadow: none;
+}
+
+.app.dark .skcp-mobile-dashboard .mdcc-action {
+    color: var(--mdcc-text);
+    background: var(--mdcc-action-bg);
+}
+
+.app.dark .skcp-mobile-dashboard .mdcc-action:hover {
+    color: var(--mdcc-text);
+    background: var(--mdcc-action-bg);
+}
+
+.app.dark .skcp-mobile-dashboard .mdcc-action-icon {
+    color: var(--mdcc-text);
+    background: #303b4a;
+}
+
+.app.dark .skcp-mobile-dashboard .mdcc-date {
+    background: var(--mdcc-blue-bg);
+    border-color: var(--mdcc-blue-border);
+}
+
+
+/* ============================================================
+   16. SMALL SCREEN ADJUSTMENTS
+   ============================================================ */
+
+@media (max-width: 360px) {
+    .skcp-mobile-dashboard .mdcc-header {
+        padding: 14px;
+    }
+
+    .skcp-mobile-dashboard .mdcc-eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.6px;
+    }
+
+    .skcp-mobile-dashboard .mdcc-section {
+        padding: 13px;
+    }
+
+    .skcp-mobile-dashboard .mdcc-action {
+        gap: 9px;
+        padding: 10px;
+    }
+
+    .skcp-mobile-dashboard .mdcc-action-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+    }
+
+    .skcp-mobile-dashboard .mdcc-action-content strong {
+        font-size: 12px;
+    }
+
+    .skcp-mobile-dashboard .mdcc-action-content > span {
+        font-size: 10px;
+    }
+}
+
+
+/* ============================================================
+   17. REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .skcp-mobile-dashboard .mdcc-action {
+        transition: none;
+    }
+
+    .skcp-mobile-dashboard .mdcc-action:active {
+        transform: none;
+    }
+}
