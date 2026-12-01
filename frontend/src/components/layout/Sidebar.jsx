@@ -1,4 +1,5 @@
-﻿import React from "react";
+﻿
+import React from "react";
 import NavIcon from "../ui/NavIcon";
 import "./Sidebar.css";
 
@@ -10,6 +11,8 @@ export default function Sidebar({
   setActiveSection,
   activeSection,
   onLogout,
+  isMobileSidebarOpen,
+  onCloseMobileSidebar,
 }) {
   const isActive = (section) => activeSection === section;
   const isKannada = currentLang === "kn";
@@ -40,7 +43,21 @@ export default function Sidebar({
   );
 
   return (
-    <aside className="sidebar">
+    <aside
+      id="skcp-mobile-sidebar"
+      className={`sidebar ${
+        isMobileSidebarOpen ? "mobile-open" : ""
+      }`}
+    >
+      <button
+        type="button"
+        className="mobile-sidebar-close"
+        onClick={onCloseMobileSidebar}
+        aria-label="Close navigation menu"
+      >
+        ×
+      </button>
+
       <nav className="sidebar-nav" aria-label="Main navigation">
         {renderNavSection("1. MASTER DATA", "1. ಮಾಸ್ಟರ್ ಡೇಟಾ", [
           ["customer", "customer", "Customers", "ಗ್ರಾಹಕರು"],

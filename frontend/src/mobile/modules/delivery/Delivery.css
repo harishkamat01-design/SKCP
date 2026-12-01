@@ -1,0 +1,1403 @@
+
+/* =========================================================
+   MOBILE DELIVERIES MODULE
+   Scoped styles - does not affect desktop components
+========================================================= */
+
+.mobile-deliveries-module {
+    --delivery-primary: var(--primary-color, #2563eb);
+    --delivery-primary-hover: var(--primary-hover, #1d4ed8);
+    --delivery-bg: var(--card-bg, #ffffff);
+    --delivery-page-bg: var(--bg-color, #f5f7fb);
+    --delivery-text: var(--text-color, #1f2937);
+    --delivery-muted: var(--text-muted, #6b7280);
+    --delivery-border: var(--border-color, #e5e7eb);
+    --delivery-input-bg: var(--input-bg, #ffffff);
+    --delivery-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+
+    width: 100%;
+    min-width: 0;
+    color: var(--delivery-text);
+    font-family: inherit;
+}
+
+.mobile-deliveries-module *,
+.mobile-deliveries-module *::before,
+.mobile-deliveries-module *::after {
+    box-sizing: border-box;
+}
+
+.mobile-deliveries-module button,
+.mobile-deliveries-module input,
+.mobile-deliveries-module select,
+.mobile-deliveries-module textarea {
+    font: inherit;
+}
+
+.mobile-deliveries-module button {
+    cursor: pointer;
+}
+
+.mobile-deliveries-module button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* =========================================================
+   COMMON LOADING AND ERROR STATES
+========================================================= */
+
+.mobile-deliveries-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 180px;
+    padding: 24px;
+    color: var(--delivery-muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+.mobile-deliveries-state p {
+    margin: 0;
+}
+
+.mobile-deliveries-loader {
+    width: 30px;
+    height: 30px;
+    border: 3px solid var(--delivery-border);
+    border-top-color: var(--delivery-primary);
+    border-radius: 50%;
+    animation: mobile-deliveries-spin 0.8s linear infinite;
+}
+
+@keyframes mobile-deliveries-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.mobile-deliveries-error {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    margin: 16px 0;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 14px;
+}
+
+.mobile-deliveries-error p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.mobile-deliveries-error button {
+    align-self: flex-start;
+    min-height: 34px;
+    padding: 6px 13px;
+    border: 1px solid #fecaca;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #991b1b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   DELIVERY LIST PAGE
+========================================================= */
+
+.mobile-deliveries-page {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 16px;
+    margin: 0 auto;
+    overflow-x: hidden;
+}
+
+/* Page header */
+
+.mobile-deliveries-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.mobile-deliveries-header > div {
+    min-width: 0;
+}
+
+.mobile-deliveries-header h2 {
+    margin: 0;
+    color: var(--delivery-text);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.mobile-deliveries-header p {
+    margin: 4px 0 0;
+    color: var(--delivery-muted);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+/* Add Delivery button */
+
+.mobile-deliveries-add-btn {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 8px;
+    background: var(--delivery-primary);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.mobile-deliveries-add-btn:hover {
+    background: var(--delivery-primary-hover);
+}
+
+/* =========================================================
+   SEARCH AND FILTER TOOLBAR
+   All filters remain inside one tile
+========================================================= */
+
+.mobile-deliveries-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    width: 100%;
+    min-width: 0;
+    padding: 13px;
+    margin-bottom: 16px;
+    border: 1px solid var(--delivery-border);
+    border-radius: 11px;
+    background: var(--delivery-bg);
+    box-shadow: var(--delivery-shadow);
+}
+
+/* Search */
+
+.mobile-deliveries-search {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+}
+
+.mobile-deliveries-search label {
+    color: var(--delivery-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-deliveries-search input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid var(--delivery-border);
+    border-radius: 8px;
+    outline: none;
+    background: var(--delivery-input-bg);
+    color: var(--delivery-text);
+    font-size: 14px;
+}
+
+.mobile-deliveries-search input:focus {
+    border-color: var(--delivery-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.mobile-deliveries-search input::placeholder {
+    color: var(--delivery-muted);
+    opacity: 0.8;
+}
+
+/* Date filters */
+
+.mobile-deliveries-date-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+.mobile-deliveries-date-filters .mobile-deliveries-field {
+    display: flex;
+    flex: 1 1 120px;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.mobile-deliveries-date-filters .mobile-deliveries-field label {
+    color: var(--delivery-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-deliveries-date-filters .mobile-deliveries-field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--delivery-border);
+    border-radius: 8px;
+    outline: none;
+    background: var(--delivery-input-bg);
+    color: var(--delivery-text);
+    font-size: 13px;
+}
+
+.mobile-deliveries-date-filters .mobile-deliveries-field input:focus {
+    border-color: var(--delivery-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Sort row */
+
+.mobile-deliveries-sort-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Sort dropdown trigger */
+
+.mobile-deliveries-sort-btn {
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid var(--delivery-border);
+    border-radius: 8px;
+    background: var(--delivery-input-bg);
+    color: var(--delivery-text);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.mobile-deliveries-sort-btn span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mobile-deliveries-sort-btn:hover {
+    border-color: var(--delivery-primary);
+    color: var(--delivery-primary);
+}
+
+/* Sort direction - arrow only */
+
+.mobile-deliveries-sort-direction {
+    display: inline-flex;
+    flex: 0 0 43px;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    min-width: 43px;
+    height: 43px;
+    min-height: 43px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--delivery-border);
+    border-radius: 8px;
+    background: var(--delivery-input-bg);
+    color: var(--delivery-text);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.mobile-deliveries-sort-direction:hover {
+    border-color: var(--delivery-primary);
+    color: var(--delivery-primary);
+}
+
+/* Clear Filters - plain blue text */
+
+.mobile-deliveries-clear-btn {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 30px;
+    padding: 5px 3px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--delivery-primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.mobile-deliveries-clear-btn:hover {
+    border: none;
+    background: transparent;
+    color: var(--delivery-primary-hover);
+    text-decoration: underline;
+}
+
+/* Filter validation message */
+
+.mobile-deliveries-filter-error {
+    margin: 0;
+    color: #dc2626;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* =========================================================
+   DELIVERY SUMMARY
+========================================================= */
+
+.mobile-deliveries-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.mobile-deliveries-summary-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 5px;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--delivery-border);
+    border-radius: 10px;
+    background: var(--delivery-bg);
+    box-shadow: var(--delivery-shadow);
+}
+
+.mobile-deliveries-summary-card span {
+    color: var(--delivery-muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.mobile-deliveries-summary-card strong {
+    color: var(--delivery-text);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* =========================================================
+   DELIVERY LIST SECTION
+========================================================= */
+
+.mobile-deliveries-list-section {
+    width: 100%;
+    min-width: 0;
+}
+
+.mobile-deliveries-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 12px;
+}
+
+.mobile-deliveries-list-heading h3 {
+    min-width: 0;
+    margin: 0;
+    color: var(--delivery-text);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.mobile-deliveries-list-heading span {
+    flex: 0 0 auto;
+    color: var(--delivery-muted);
+    font-size: 12px;
+}
+
+.mobile-deliveries-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================================
+   DELIVERY CARDS
+========================================================= */
+
+.mobile-deliveries-card {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--delivery-border);
+    border-radius: 12px;
+    background: var(--delivery-bg);
+    box-shadow: var(--delivery-shadow);
+}
+
+.mobile-deliveries-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid var(--delivery-border);
+}
+
+.mobile-deliveries-card-header > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 5px;
+    min-width: 0;
+}
+
+.mobile-deliveries-card-label {
+    color: var(--delivery-muted);
+    font-size: 12px;
+}
+
+.mobile-deliveries-card-header > div > strong {
+    color: var(--delivery-text);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.mobile-deliveries-card-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 10px;
+    padding: 13px 0;
+}
+
+.mobile-deliveries-card-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.mobile-deliveries-card-item span {
+    color: var(--delivery-muted);
+    font-size: 11px;
+}
+
+.mobile-deliveries-card-item strong {
+    overflow-wrap: anywhere;
+    color: var(--delivery-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Card actions */
+
+.mobile-deliveries-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 11px;
+    border-top: 1px solid var(--delivery-border);
+}
+
+.mobile-deliveries-action-btn {
+    flex: 1;
+    min-width: 0;
+    min-height: 36px;
+    padding: 7px 9px;
+    border: 1px solid var(--delivery-border);
+    border-radius: 7px;
+    background: var(--delivery-bg);
+    color: var(--delivery-text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-deliveries-action-btn:hover {
+    border-color: var(--delivery-primary);
+    color: var(--delivery-primary);
+}
+
+.mobile-deliveries-action-btn.delete,
+.mobile-deliveries-action-btn.danger {
+    border-color: #fecaca;
+    color: #dc2626;
+}
+
+.mobile-deliveries-action-btn.delete:hover,
+.mobile-deliveries-action-btn.danger:hover {
+    background: #fef2f2;
+}
+
+/* =========================================================
+   DELIVERY STATUS LABELS
+========================================================= */
+
+.mobile-deliveries-status {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.mobile-deliveries-status.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.mobile-deliveries-status.in-progress {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.mobile-deliveries-status.delivered {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.mobile-deliveries-status.cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.mobile-deliveries-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 35px 18px;
+    border: 1px dashed var(--delivery-border);
+    border-radius: 12px;
+    background: var(--delivery-bg);
+    color: var(--delivery-muted);
+    text-align: center;
+}
+
+.mobile-deliveries-empty p {
+    margin: 0;
+    color: var(--delivery-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.mobile-deliveries-empty span {
+    color: var(--delivery-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   SORT PICKER BOTTOM SHEET
+========================================================= */
+
+.mobile-deliveries-picker-overlay {
+    position: fixed;
+    z-index: 1200;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.mobile-deliveries-picker {
+    width: 100%;
+    max-width: 520px;
+    max-height: 75vh;
+    max-height: 75dvh;
+    overflow-y: auto;
+    padding: 16px;
+    border-radius: 18px 18px 10px 10px;
+    background: var(--delivery-bg);
+    color: var(--delivery-text);
+    box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.15);
+}
+
+.mobile-deliveries-picker-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: var(--delivery-text);
+}
+
+.mobile-deliveries-picker-header h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.mobile-deliveries-picker-header button {
+    display: inline-flex;
+    flex: 0 0 34px;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--delivery-border);
+    border-radius: 8px;
+    background: var(--delivery-input-bg);
+    color: var(--delivery-text);
+    font-size: 22px;
+    line-height: 1;
+}
+
+/* Picker option buttons */
+
+.mobile-deliveries-picker > button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    margin-bottom: 7px;
+    border: 1px solid var(--delivery-border);
+    border-radius: 8px;
+    background: var(--delivery-bg);
+    color: var(--delivery-text);
+    font-size: 14px;
+    text-align: left;
+}
+
+.mobile-deliveries-picker > button:last-child {
+    margin-bottom: 0;
+}
+
+.mobile-deliveries-picker > button.active {
+    border-color: var(--delivery-primary);
+    background: rgba(37, 99, 235, 0.08);
+    color: var(--delivery-primary);
+    font-weight: 700;
+}
+
+/* =========================================================
+   DELIVERY FORM PAGE
+========================================================= */
+
+.mobile-deliveries-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 17px;
+}
+
+.mobile-deliveries-form-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.mobile-deliveries-form-header h2 {
+    margin: 0;
+    color: var(--delivery-text);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.mobile-deliveries-form-header p {
+    margin: 4px 0 0;
+    color: var(--delivery-muted);
+    font-size: 12px;
+}
+
+
+
+
+.mobile-deliveries-form-back-btn {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid var(--delivery-border);
+    border-radius: 8px;
+    background: var(--delivery-bg);
+    color: var(--delivery-text);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.mobile-deliveries-form-back-btn:hover {
+    border-color: var(--delivery-primary);
+    color: var(--delivery-primary);
+}
+
+.mobile-deliveries-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    padding: 24px;
+    color: var(--delivery-muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Form layout */
+
+.mobile-deliveries-form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.mobile-deliveries-form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--delivery-border);
+    border-radius: 12px;
+    background: var(--delivery-bg);
+    box-shadow: var(--delivery-shadow);
+}
+
+.mobile-deliveries-form-section h3 {
+    margin: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--delivery-border);
+    color: var(--delivery-text);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.mobile-deliveries-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* Shared form fields */
+
+.mobile-deliveries-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.mobile-deliveries-field label {
+    color: var(--delivery-text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-deliveries-field label span {
+    color: #dc2626;
+}
+
+.mobile-deliveries-field input,
+.mobile-deliveries-field select,
+.mobile-deliveries-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 11px;
+    border: 1px solid var(--delivery-border);
+    border-radius: 8px;
+    outline: none;
+    background: var(--delivery-input-bg);
+    color: var(--delivery-text);
+    font-size: 14px;
+}
+
+.mobile-deliveries-field textarea {
+    min-height: 90px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.mobile-deliveries-field input:focus,
+.mobile-deliveries-field select:focus,
+.mobile-deliveries-field textarea:focus {
+    border-color: var(--delivery-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.mobile-deliveries-field input::placeholder,
+.mobile-deliveries-field textarea::placeholder {
+    color: var(--delivery-muted);
+    opacity: 0.75;
+}
+
+.mobile-deliveries-field-error {
+    color: #dc2626;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   EDIT DELIVERY - STATUS BOTTOM SHEET
+========================================================= */
+
+.mobile-deliveries-status-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid var(--delivery-border);
+    border-radius: 8px;
+    background: var(--delivery-input-bg);
+    color: var(--delivery-text);
+    font-size: 14px;
+    text-align: left;
+}
+
+.mobile-deliveries-status-trigger:hover,
+.mobile-deliveries-status-trigger:focus-visible {
+    border-color: var(--delivery-primary);
+    outline: none;
+}
+
+.mobile-deliveries-status-trigger-arrow {
+    flex: 0 0 auto;
+    color: var(--delivery-muted);
+    font-size: 11px;
+}
+
+/* Overlay */
+
+.mobile-deliveries-status-picker-overlay {
+    position: fixed;
+    z-index: 1300;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+    background: rgba(15, 23, 42, 0.55);
+}
+
+/* Clickable backdrop */
+
+.mobile-deliveries-status-picker-backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+/* Bottom sheet */
+
+.mobile-deliveries-status-picker {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    max-height: 75vh;
+    max-height: 75dvh;
+    overflow-y: auto;
+    padding: 16px;
+    border-radius: 18px 18px 10px 10px;
+    background: var(--delivery-bg);
+    color: var(--delivery-text);
+    box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Bottom sheet header */
+
+.mobile-deliveries-status-picker-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.mobile-deliveries-status-picker-header h3 {
+    margin: 0;
+    color: var(--delivery-text);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.mobile-deliveries-status-picker-header button {
+    display: inline-flex;
+    flex: 0 0 34px;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--delivery-border);
+    border-radius: 8px;
+    background: var(--delivery-input-bg);
+    color: var(--delivery-text);
+    font-size: 22px;
+    line-height: 1;
+}
+
+/* Status options */
+
+.mobile-deliveries-status-picker-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mobile-deliveries-status-picker-options > button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 13px;
+    border: 1px solid var(--delivery-border);
+    border-radius: 8px;
+    background: var(--delivery-bg);
+    color: var(--delivery-text);
+    font-size: 14px;
+    text-align: left;
+}
+
+.mobile-deliveries-status-picker-options > button:hover {
+    border-color: var(--delivery-primary);
+}
+
+.mobile-deliveries-status-picker-options > button.active {
+    border-color: var(--delivery-primary);
+    background: rgba(37, 99, 235, 0.08);
+    color: var(--delivery-primary);
+    font-weight: 700;
+}
+
+.mobile-deliveries-status-picker-check {
+    flex: 0 0 auto;
+    color: var(--delivery-primary);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   FORM AND DETAILS ACTION BUTTONS
+========================================================= */
+
+.mobile-deliveries-form-actions,
+.mobile-deliveries-details-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    gap: 10px;
+    padding: 12px 0;
+    margin-top: 2px;
+    background: var(--delivery-page-bg);
+}
+
+.mobile-deliveries-primary-btn,
+.mobile-deliveries-secondary-btn {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.mobile-deliveries-primary-btn {
+    background: var(--delivery-primary);
+    color: #ffffff;
+}
+
+.mobile-deliveries-primary-btn:hover {
+    background: var(--delivery-primary-hover);
+}
+
+.mobile-deliveries-secondary-btn {
+    border-color: var(--delivery-border);
+    background: var(--delivery-bg);
+    color: var(--delivery-text);
+}
+
+.mobile-deliveries-secondary-btn:hover {
+    border-color: var(--delivery-primary);
+    color: var(--delivery-primary);
+}
+
+
+/* =========================================================
+   DELIVERY DETAILS PAGE
+========================================================= */
+
+.mobile-deliveries-details-page {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 12px;
+    margin: 0 auto;
+}
+
+/* Details page header */
+
+.mobile-deliveries-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.mobile-deliveries-details-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.mobile-deliveries-details-heading h2 {
+    margin: 0;
+    color: var(--delivery-text);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.mobile-deliveries-details-heading p {
+    margin: 4px 0 0;
+    color: var(--delivery-muted);
+    font-size: 12px;
+}
+
+/* Back arrow button */
+
+.mobile-deliveries-back-btn {
+    display: inline-flex;
+    flex: 0 0 36px;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--delivery-border);
+    border-radius: 8px;
+    background: var(--delivery-bg);
+    color: var(--delivery-text);
+    font-size: 22px;
+    line-height: 1;
+}
+
+.mobile-deliveries-back-btn:hover {
+    border-color: var(--delivery-primary);
+    color: var(--delivery-primary);
+}
+
+/* Edit button */
+
+.mobile-deliveries-edit-btn {
+    flex: 0 0 auto;
+    min-height: 37px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--delivery-primary);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.mobile-deliveries-edit-btn:hover {
+    background: var(--delivery-primary-hover);
+}
+
+/* Details cards */
+
+.mobile-deliveries-details-card {
+    min-width: 0;
+    padding: 15px;
+    margin-bottom: 13px;
+    border: 1px solid var(--delivery-border);
+    border-radius: 12px;
+    background: var(--delivery-bg);
+    box-shadow: var(--delivery-shadow);
+}
+
+.mobile-deliveries-details-card > h3 {
+    margin: 0 0 13px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--delivery-border);
+    color: var(--delivery-text);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Delivery ID and status */
+
+.mobile-deliveries-details-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 13px;
+    border-bottom: 1px solid var(--delivery-border);
+}
+
+.mobile-deliveries-details-summary h3 {
+    margin: 4px 0 0;
+    color: var(--delivery-text);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+/* Details grid */
+
+.mobile-deliveries-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+}
+
+/* Individual detail */
+
+.mobile-deliveries-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    padding: 5px 0;
+}
+
+.mobile-deliveries-detail-label {
+    color: var(--delivery-muted);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.mobile-deliveries-detail-value {
+    overflow-wrap: anywhere;
+    color: var(--delivery-text);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+
+/* =========================================================
+   PAGINATION
+========================================================= */
+
+.mobile-deliveries-pagination {
+    width: 100%;
+    padding: 14px 0;
+    margin-top: 4px;
+}
+
+/* =========================================================
+   NOTIFICATION TOAST
+========================================================= */
+
+.mobile-deliveries-toast {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    left: 16px;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 520px;
+    padding: 13px 15px;
+    margin: 0 auto;
+    border: 1px solid var(--delivery-border);
+    border-radius: 10px;
+    background: var(--delivery-text);
+    color: #ffffff;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.mobile-deliveries-toast span {
+    overflow-wrap: anywhere;
+}
+
+.mobile-deliveries-toast button {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #ffffff;
+    font-size: 21px;
+}
+
+/* =========================================================
+   DARK THEME
+========================================================= */
+
+.dark .mobile-deliveries-module,
+[data-theme="dark"] .mobile-deliveries-module,
+body.dark .mobile-deliveries-module {
+    --delivery-bg: var(--card-bg, #1e293b);
+    --delivery-page-bg: var(--bg-color, #0f172a);
+    --delivery-text: var(--text-color, #f1f5f9);
+    --delivery-muted: var(--text-muted, #94a3b8);
+    --delivery-border: var(--border-color, #334155);
+    --delivery-input-bg: var(--input-bg, #0f172a);
+    --delivery-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+/* =========================================================
+   RESPONSIVE LAYOUT
+========================================================= */
+
+@media (min-width: 600px) {
+    .mobile-deliveries-page,
+    .mobile-deliveries-form-page,
+    .mobile-deliveries-details-page {
+        max-width: 760px;
+        padding: 18px;
+        margin: 0 auto;
+    }
+
+    .mobile-deliveries-card {
+        padding: 17px;
+    }
+
+    .mobile-deliveries-form-section,
+    .mobile-deliveries-details-card {
+        padding: 18px;
+    }
+
+    .mobile-deliveries-toast {
+        right: 24px;
+        bottom: 24px;
+        left: auto;
+        width: max-content;
+        min-width: 280px;
+        max-width: 420px;
+        margin: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .mobile-deliveries-page {
+        padding: 14px;
+    }
+
+    .mobile-deliveries-header {
+        gap: 8px;
+    }
+
+    .mobile-deliveries-header h2 {
+        font-size: 19px;
+    }
+
+    .mobile-deliveries-add-btn {
+        min-height: 39px;
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .mobile-deliveries-page {
+        padding: 10px;
+    }
+
+    .mobile-deliveries-toolbar {
+        padding: 11px;
+    }
+
+    .mobile-deliveries-summary {
+        gap: 7px;
+    }
+
+    .mobile-deliveries-card {
+        padding: 12px;
+    }
+
+    .mobile-deliveries-card-actions {
+        gap: 5px;
+    }
+
+    .mobile-deliveries-action-btn {
+        padding: 7px 5px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 360px) {
+    .mobile-deliveries-form-page,
+    .mobile-deliveries-details-page {
+        padding: 9px;
+    }
+
+    .mobile-deliveries-form-section,
+    .mobile-deliveries-details-card {
+        padding: 12px;
+    }
+
+    .mobile-deliveries-form-grid {
+        grid-template-columns: 1fr;
+    }
+}

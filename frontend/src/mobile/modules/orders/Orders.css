@@ -1,0 +1,1770 @@
+
+/* =========================================================
+   SKCP MOBILE ORDERS MODULE
+   Scoped styles — does not affect desktop Orders
+   ========================================================= */
+
+.mobile-orders-module,
+.mobile-orders-module * {
+    box-sizing: border-box;
+}
+
+.mobile-orders-module {
+    width: 100%;
+    min-width: 0;
+    color: var(--text, #263238);
+    font-family: inherit;
+}
+
+.mobile-orders-module button,
+.mobile-orders-module input,
+.mobile-orders-module select,
+.mobile-orders-module textarea {
+    font: inherit;
+}
+
+.mobile-orders-module button {
+    cursor: pointer;
+}
+
+.mobile-orders-module button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.mobile-orders-module input,
+.mobile-orders-module select,
+.mobile-orders-module textarea {
+    max-width: 100%;
+}
+
+.mobile-orders-module button:focus-visible,
+.mobile-orders-module input:focus-visible,
+.mobile-orders-module select:focus-visible,
+.mobile-orders-module textarea:focus-visible {
+    outline: 2px solid var(--primary, #2563eb);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   COMMON PAGE LAYOUT
+   ========================================================= */
+
+.mobile-orders-page,
+.mobile-orders-form-page,
+.mobile-orders-details-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 16px;
+    color: var(--text, #263238);
+    overflow-x: hidden;
+}
+
+.mobile-orders-page *,
+.mobile-orders-form-page *,
+.mobile-orders-details-page * {
+    min-width: 0;
+}
+
+/* =========================================================
+   PAGE HEADERS
+   ========================================================= */
+
+.mobile-orders-header,
+.mobile-orders-form-header,
+.mobile-orders-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.mobile-orders-header > div:first-child,
+.mobile-orders-form-header > div:first-child,
+.mobile-orders-details-header > div:first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.mobile-orders-header h2,
+.mobile-orders-form-header h2,
+.mobile-orders-details-header h2 {
+    margin: 0;
+    color: var(--text, #263238);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.mobile-orders-header p,
+.mobile-orders-form-header p,
+.mobile-orders-details-header p {
+    margin: 5px 0 0;
+    color: var(--text-muted, #6b7280);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Back button */
+
+.mobile-orders-back-button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 8px 13px;
+    border: 1px solid var(--border, #d5dce5);
+    border-radius: 8px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text, #263238);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.mobile-orders-back-button:hover:not(:disabled) {
+    background: var(--hover-bg, #f1f5f9);
+    border-color: var(--primary, #2563eb);
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.mobile-orders-add-button,
+.mobile-orders-save-button,
+.mobile-orders-add-item-button,
+.mobile-orders-edit-button,
+.mobile-orders-pdf-button,
+.mobile-orders-retry-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 9px 15px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--primary, #2563eb);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.mobile-orders-add-button:hover:not(:disabled),
+.mobile-orders-save-button:hover:not(:disabled),
+.mobile-orders-add-item-button:hover:not(:disabled),
+.mobile-orders-edit-button:hover:not(:disabled),
+.mobile-orders-pdf-button:hover:not(:disabled),
+.mobile-orders-retry-button:hover:not(:disabled) {
+    background: var(--primary-dark, #1d4ed8);
+}
+
+.mobile-orders-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 15px;
+    border: 1px solid var(--border, #d5dce5);
+    border-radius: 8px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text, #263238);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mobile-orders-cancel-button:hover:not(:disabled) {
+    background: var(--hover-bg, #f1f5f9);
+}
+
+.mobile-orders-add-button {
+    background: #2563eb;
+}
+
+.mobile-orders-pdf-button {
+    background: #0f766e;
+}
+
+.mobile-orders-pdf-button:hover:not(:disabled) {
+    background: #115e59;
+}
+
+/* =========================================================
+   ORDERS LIST — FILTER TOOLBAR
+   ========================================================= */
+
+.mobile-orders-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    width: 100%;
+    margin-bottom: 16px;
+    padding: 13px;
+    border: 1px solid var(--border, #e0e5ec);
+    border-radius: 11px;
+    background: var(--card-bg, #ffffff);
+}
+
+/* Search input — class is applied directly to the input */
+
+.mobile-orders-module input.mobile-orders-search,
+.mobile-orders-module .mobile-orders-search-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid var(--border, #d5dce5);
+    border-radius: 8px;
+    background: var(--input-bg, var(--card-bg, #ffffff));
+    color: var(--text, #263238);
+    font-size: 14px;
+}
+
+.mobile-orders-module input.mobile-orders-search::placeholder,
+.mobile-orders-module .mobile-orders-search-input::placeholder {
+    color: var(--text-muted, #87909b);
+}
+
+/* Filter row */
+
+.mobile-orders-filters,
+.mobile-orders-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.mobile-orders-filter-button {
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 37px;
+    padding: 7px 10px;
+    border: 1px solid var(--border, #d5dce5);
+    border-radius: 8px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text, #263238);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-orders-filter-button:hover:not(:disabled) {
+    border-color: var(--primary, #2563eb);
+    background: var(--hover-bg, #f1f5f9);
+}
+
+/* From / To date filters */
+
+.mobile-orders-date-filters {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+    width: 100%;
+}
+
+.mobile-orders-date-filters > label {
+    display: flex;
+    flex: 1 1 120px;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    color: var(--text, #263238);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-orders-date-filters > label > span {
+    display: block;
+}
+
+.mobile-orders-date-filters input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--border, #d5dce5);
+    border-radius: 8px;
+    background: var(--input-bg, var(--card-bg, #ffffff));
+    color: var(--text, #263238);
+    font-size: 13px;
+}
+
+/* Date validation message */
+
+.mobile-orders-filter-error {
+    width: 100%;
+    margin: 0;
+    color: #b91c1c;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.mobile-orders-toolbar .mobile-orders-error {
+    margin: 0;
+}
+
+/* Clear Filters — plain blue text */
+
+.mobile-orders-clear-button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 5px 3px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--primary, #2563eb);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.mobile-orders-clear-button:hover:not(:disabled) {
+    background: transparent;
+    color: var(--primary-dark, #1d4ed8);
+    text-decoration: none;
+}
+
+.mobile-orders-clear-button:disabled {
+    opacity: 0.5;
+}
+
+/* Sort row — dropdown and direction button side by side */
+
+.mobile-orders-sort-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.mobile-orders-sort-row > .mobile-orders-picker-trigger {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+}
+
+.mobile-orders-sort-direction {
+    display: inline-flex;
+    flex: 0 0 42px;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    min-width: 42px;
+    min-height: 43px;
+    padding: 8px;
+    border: 1px solid var(--border, #d5dce5);
+    border-radius: 8px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text, #263238);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.mobile-orders-sort-direction:hover:not(:disabled) {
+    border-color: var(--primary, #2563eb);
+    background: var(--hover-bg, #f1f5f9);
+}
+
+/* =========================================================
+   SUMMARY CARDS
+   ========================================================= */
+
+.mobile-orders-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.mobile-orders-summary-card {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border, #e0e5ec);
+    border-radius: 10px;
+    background: var(--card-bg, #ffffff);
+}
+
+.mobile-orders-summary-card span {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-muted, #6b7280);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.mobile-orders-summary-card strong {
+    display: block;
+    color: var(--text, #263238);
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   ORDER LIST AND ORDER CARDS
+   ========================================================= */
+
+.mobile-orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.mobile-orders-card {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--border, #e0e5ec);
+    border-radius: 11px;
+    background: var(--card-bg, #ffffff);
+    box-shadow: 0 2px 7px rgba(15, 23, 42, 0.045);
+}
+
+.mobile-orders-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.mobile-orders-card-header > div:first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.mobile-orders-card-header h3,
+.mobile-orders-card-title {
+    margin: 0;
+    color: var(--text, #263238);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* Order ID and date */
+
+.mobile-orders-card-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 12px;
+    width: 100%;
+}
+
+.mobile-orders-card-title > strong {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.mobile-orders-card-title > span {
+    flex: 0 0 auto;
+    color: var(--text-muted, #6b7280);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.mobile-orders-card-subtitle {
+    display: block;
+    margin-top: 4px;
+    color: var(--text-muted, #6b7280);
+    font-size: 12px;
+}
+
+/* Card body */
+
+.mobile-orders-card-body,
+.mobile-orders-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border, #e5e7eb);
+    border-bottom: 1px solid var(--border, #e5e7eb);
+}
+
+.mobile-orders-card-body > div,
+.mobile-orders-card-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.mobile-orders-card-body span,
+.mobile-orders-card-grid span {
+    color: var(--text-muted, #6b7280);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.mobile-orders-card-body strong,
+.mobile-orders-card-grid strong {
+    color: var(--text, #263238);
+    font-size: 13px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+/* Payment status — label and badge on the same line */
+
+.mobile-orders-card-payment {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 9px;
+    min-width: 0;
+    margin-top: 12px;
+}
+
+.mobile-orders-card-payment > span {
+    flex: 0 0 auto;
+    color: var(--text-muted, #6b7280);
+    font-size: 11px;
+}
+
+.mobile-orders-card-payment > strong {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.mobile-orders-payment-status {
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    max-width: 100%;
+    padding: 4px 8px;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+/* Order action buttons */
+
+.mobile-orders-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.mobile-orders-card-actions button {
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 36px;
+    padding: 7px 10px;
+    border: 1px solid var(--border, #d5dce5);
+    border-radius: 7px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text, #263238);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.mobile-orders-card-actions button:hover:not(:disabled) {
+    border-color: var(--primary, #2563eb);
+    background: var(--hover-bg, #f1f5f9);
+}
+
+/* Delete button — preserve existing appearance */
+
+.mobile-orders-card-actions button.danger,
+.mobile-orders-item-actions button.danger {
+    border: 1px solid #f0a3a3;
+    background: #ffffff;
+    color: #b91c1c;
+}
+
+.mobile-orders-card-actions button.danger:hover:not(:disabled),
+.mobile-orders-item-actions button.danger:hover:not(:disabled) {
+    border-color: #dc2626;
+    background: #fff7f7;
+    color: #991b1b;
+}
+
+/* =========================================================
+   STATUS BADGES
+   ========================================================= */
+
+.mobile-orders-status {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 5px 9px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.mobile-orders-status.pending {
+    border-color: #fde68a;
+    background: #fffbeb;
+    color: #92400e;
+}
+
+.mobile-orders-status.confirmed {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.mobile-orders-status.in-progress {
+    border-color: #c4b5fd;
+    background: #f5f3ff;
+    color: #6d28d9;
+}
+
+.mobile-orders-status.completed {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.mobile-orders-status.cancelled {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.mobile-orders-status.paid {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.mobile-orders-status.partially-paid {
+    border-color: #fde68a;
+    background: #fffbeb;
+    color: #92400e;
+}
+
+/* =========================================================
+   EMPTY, ERROR AND LOADING STATES
+   ========================================================= */
+
+.mobile-orders-empty,
+.mobile-orders-empty-items,
+.mobile-orders-details-empty {
+    width: 100%;
+    padding: 22px 14px;
+    border: 1px dashed var(--border, #cbd5e1);
+    border-radius: 9px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text-muted, #6b7280);
+    font-size: 13px;
+    text-align: center;
+}
+
+.mobile-orders-message {
+    padding: 24px 12px;
+    color: var(--text-muted, #6b7280);
+    font-size: 14px;
+    text-align: center;
+}
+
+.mobile-orders-error,
+.mobile-orders-form-error,
+.mobile-orders-details-error {
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 11px 12px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   PAGINATION
+   Orders-specific layout; shared component remains unchanged
+   ========================================================= */
+
+.mobile-orders-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 14px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text, #263238);
+    font-size: 12px;
+    box-shadow: none;
+}
+
+/* The shared component's two distinct groups */
+
+.mobile-orders-pagination .mobile-pagination {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    width: 100%;
+    min-width: 0;
+}
+
+.mobile-orders-pagination .mobile-pagination-info {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    min-width: 0;
+}
+
+.mobile-orders-pagination .mobile-pagination-page-size {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.mobile-orders-pagination .mobile-pagination-controls {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    min-width: 0;
+}
+
+.mobile-orders-pagination .mobile-pagination-controls strong {
+    flex: 0 0 auto;
+    color: var(--text, #263238);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.mobile-orders-pagination button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 6px 9px;
+    border: 1px solid var(--border, #d5dce5);
+    border-radius: 7px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text, #263238);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.mobile-orders-pagination button:hover:not(:disabled) {
+    border-color: var(--primary, #2563eb);
+    background: var(--hover-bg, #f1f5f9);
+}
+
+.mobile-orders-pagination button.active,
+.mobile-orders-pagination button[aria-current="page"] {
+    border-color: var(--primary, #2563eb);
+    background: var(--primary, #2563eb);
+    color: #ffffff;
+}
+
+.mobile-orders-pagination button:disabled {
+    opacity: 0.45;
+}
+
+.mobile-orders-pagination select {
+    flex: 0 0 auto;
+    min-width: 58px;
+    min-height: 34px;
+    padding: 6px 27px 6px 9px;
+    border: 1px solid var(--border, #d5dce5);
+    border-radius: 7px;
+    background: var(--input-bg, #ffffff);
+    color: var(--text, #263238);
+    font-size: 12px;
+}
+
+/* =========================================================
+   BOTTOM-SHEET PICKERS
+   ========================================================= */
+
+.mobile-orders-picker-backdrop {
+    position: fixed;
+    z-index: 1200;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+    background: rgba(15, 23, 42, 0.55);
+    animation: mobileOrdersFadeIn 0.18s ease-out;
+}
+
+.mobile-orders-picker-sheet {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 600px;
+    max-height: 75vh;
+    max-height: 75dvh;
+    padding: 16px;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+    border: 1px solid var(--border, #e0e5ec);
+    border-bottom: 0;
+    border-radius: 18px 18px 0 0;
+    background: var(--card-bg, #ffffff);
+    color: var(--text, #263238);
+    box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.16);
+    animation: mobileOrdersSlideUp 0.22s ease-out;
+    overflow: hidden;
+}
+
+.mobile-orders-picker-heading {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+}
+
+.mobile-orders-picker-heading h3 {
+    margin: 0;
+    color: var(--text, #263238);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.mobile-orders-picker-heading button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border, #d5dce5);
+    border-radius: 50%;
+    background: var(--hover-bg, #f1f5f9);
+    color: var(--text, #263238);
+    font-size: 22px;
+    line-height: 1;
+}
+
+.mobile-orders-picker-search {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 42px;
+    margin: 12px 0;
+    padding: 9px 12px;
+    border: 1px solid var(--border, #d5dce5);
+    border-radius: 8px;
+    background: var(--input-bg, #ffffff);
+    color: var(--text, #263238);
+    font-size: 14px;
+}
+
+.mobile-orders-picker-options {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 7px;
+    min-height: 70px;
+    padding: 2px 2px 10px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.mobile-orders-picker-options > button {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 8px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text, #263238);
+    text-align: left;
+}
+
+.mobile-orders-picker-options > button:hover,
+.mobile-orders-picker-options > button.selected {
+    border-color: var(--primary, #2563eb);
+    background: var(--selected-bg, #eff6ff);
+}
+
+.mobile-orders-picker-options > button span {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.mobile-orders-picker-options > button small {
+    color: var(--text-muted, #6b7280);
+    font-size: 11px;
+    text-align: right;
+}
+
+.mobile-orders-picker-options > p {
+    padding: 16px 8px;
+    color: var(--text-muted, #6b7280);
+    font-size: 13px;
+    text-align: center;
+}
+
+@keyframes mobileOrdersFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes mobileOrdersSlideUp {
+    from { transform: translateY(25px); }
+    to { transform: translateY(0); }
+}
+
+/* =========================================================
+   FORM LAYOUT
+   ========================================================= */
+
+.mobile-orders-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.mobile-orders-form-section {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--border, #e0e5ec);
+    border-radius: 11px;
+    background: var(--card-bg, #ffffff);
+}
+
+.mobile-orders-form-section > h3 {
+    margin: 0 0 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+    color: var(--text, #263238);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.mobile-orders-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    margin-bottom: 13px;
+}
+
+.mobile-orders-field:last-child {
+    margin-bottom: 0;
+}
+
+.mobile-orders-field label {
+    color: var(--text, #263238);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.mobile-orders-field input,
+.mobile-orders-field select,
+.mobile-orders-field textarea {
+    display: block;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 11px;
+    border: 1px solid var(--border, #d5dce5);
+    border-radius: 8px;
+    background: var(--input-bg, #ffffff);
+    color: var(--text, #263238);
+    font-size: 14px;
+}
+
+.mobile-orders-field textarea {
+    min-height: 76px;
+    resize: vertical;
+}
+
+.mobile-orders-field input:disabled {
+    background: var(--disabled-bg, #f1f5f9);
+    color: var(--text-muted, #6b7280);
+}
+
+.mobile-orders-field input::placeholder,
+.mobile-orders-field textarea::placeholder {
+    color: var(--text-muted, #87909b);
+}
+
+/* Picker trigger — arrow stays at the far right */
+
+.mobile-orders-picker-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid var(--border, #d5dce5);
+    border-radius: 8px;
+    background: var(--input-bg, #ffffff);
+    color: var(--text, #263238);
+    font-size: 14px;
+    text-align: left;
+}
+
+.mobile-orders-picker-trigger > span:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.mobile-orders-picker-trigger > span:last-child {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    color: var(--text-muted, #6b7280);
+}
+
+/* =========================================================
+   ORDER ITEM ENTRY
+   ========================================================= */
+
+.mobile-orders-item-entry {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border, #e0e5ec);
+    border-radius: 9px;
+    background: var(--surface-bg, #f8fafc);
+}
+
+.mobile-orders-item-entry-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.mobile-orders-item-entry-actions button {
+    flex: 1 1 auto;
+}
+
+.mobile-orders-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    margin-top: 13px;
+}
+
+.mobile-orders-item-card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border, #e0e5ec);
+    border-radius: 9px;
+    background: var(--card-bg, #ffffff);
+}
+
+.mobile-orders-item-card > div:first-child {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.mobile-orders-item-card strong {
+    color: var(--text, #263238);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.mobile-orders-item-card span,
+.mobile-orders-item-card small {
+    color: var(--text-muted, #6b7280);
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.mobile-orders-item-actions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.mobile-orders-item-actions button {
+    min-height: 33px;
+    padding: 6px 9px;
+    border: 1px solid var(--border, #d5dce5);
+    border-radius: 7px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text, #263238);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.mobile-orders-estimated-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    padding: 13px;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 13px;
+}
+
+.mobile-orders-estimated-total strong {
+    font-size: 15px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.mobile-orders-total-note {
+    display: block;
+    margin-top: 8px;
+    color: var(--text-muted, #6b7280);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   FORM ACTIONS
+   ========================================================= */
+
+.mobile-orders-form-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    margin-top: 2px;
+    padding: 12px 0 max(12px, env(safe-area-inset-bottom));
+    background: var(--page-bg, #f8fafc);
+}
+
+.mobile-orders-form-actions button {
+    flex: 1 1 50%;
+    min-height: 44px;
+}
+
+/* =========================================================
+   DETAILS PAGE
+   ========================================================= */
+
+.mobile-orders-details-card {
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 15px;
+    border: 1px solid var(--border, #e0e5ec);
+    border-radius: 11px;
+    background: var(--card-bg, #ffffff);
+    box-shadow: 0 2px 7px rgba(15, 23, 42, 0.035);
+}
+
+.mobile-orders-details-card > h3,
+.mobile-orders-details-card-heading h3 {
+    margin: 0;
+    color: var(--text, #263238);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.mobile-orders-details-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.mobile-orders-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 12px;
+}
+
+.mobile-orders-details-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.mobile-orders-details-grid span,
+.mobile-orders-details-item-values span {
+    color: var(--text-muted, #6b7280);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.mobile-orders-details-grid strong,
+.mobile-orders-details-item-values strong {
+    color: var(--text, #263238);
+    font-size: 13px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   DETAILS — ORDER ITEMS
+   ========================================================= */
+
+.mobile-orders-details-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.mobile-orders-details-item {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border, #e0e5ec);
+    border-radius: 9px;
+    background: var(--surface-bg, #f8fafc);
+}
+
+.mobile-orders-details-item-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 11px;
+}
+
+.mobile-orders-details-item-heading strong {
+    color: var(--text, #263238);
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.mobile-orders-details-item-heading span {
+    flex: 0 0 auto;
+    color: var(--text-muted, #6b7280);
+    font-size: 11px;
+}
+
+.mobile-orders-details-item-values {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.mobile-orders-details-item-values > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.mobile-orders-details-item-remarks {
+    margin: 10px 0 0;
+    padding-top: 8px;
+    border-top: 1px solid var(--border, #e5e7eb);
+    color: var(--text-muted, #6b7280);
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   DETAILS — PAYMENT SUMMARY
+   ========================================================= */
+
+.mobile-orders-payment-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 13px;
+}
+
+.mobile-orders-payment-summary > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+}
+
+.mobile-orders-payment-summary > div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.mobile-orders-payment-summary span {
+    color: var(--text-muted, #6b7280);
+    font-size: 12px;
+}
+
+.mobile-orders-payment-summary strong {
+    color: var(--text, #263238);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.mobile-orders-payment-summary .balance strong {
+    color: #b91c1c;
+    font-size: 15px;
+}
+
+.mobile-orders-details-remarks {
+    margin: 10px 0 0;
+    color: var(--text, #263238);
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   DETAILS — ACTIONS
+   ========================================================= */
+
+.mobile-orders-details-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    margin-top: 16px;
+}
+
+.mobile-orders-details-actions button {
+    flex: 1 1 45%;
+    min-height: 43px;
+}
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+
+.mobile-orders-toast {
+    position: fixed;
+    z-index: 1500;
+    right: 16px;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 12px 14px;
+    border: 1px solid var(--border, #d1d5db);
+    border-radius: 9px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text, #263238);
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.16);
+    font-size: 13px;
+}
+
+.mobile-orders-toast span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.mobile-orders-toast button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text, #263238);
+    font-size: 20px;
+}
+
+/* =========================================================
+   DARK THEME
+   ========================================================= */
+
+[data-theme="dark"] .mobile-orders-module,
+.dark .mobile-orders-module,
+body.dark .mobile-orders-module,
+[data-bs-theme="dark"] .mobile-orders-module {
+    color: var(--text, #e5e7eb);
+}
+
+[data-theme="dark"] .mobile-orders-card,
+[data-theme="dark"] .mobile-orders-summary-card,
+[data-theme="dark"] .mobile-orders-form-section,
+[data-theme="dark"] .mobile-orders-details-card,
+[data-theme="dark"] .mobile-orders-picker-sheet,
+.dark .mobile-orders-card,
+.dark .mobile-orders-summary-card,
+.dark .mobile-orders-form-section,
+.dark .mobile-orders-details-card,
+.dark .mobile-orders-picker-sheet,
+body.dark .mobile-orders-card,
+body.dark .mobile-orders-summary-card,
+body.dark .mobile-orders-form-section,
+body.dark .mobile-orders-details-card,
+body.dark .mobile-orders-picker-sheet,
+[data-bs-theme="dark"] .mobile-orders-card,
+[data-bs-theme="dark"] .mobile-orders-summary-card,
+[data-bs-theme="dark"] .mobile-orders-form-section,
+[data-bs-theme="dark"] .mobile-orders-details-card,
+[data-bs-theme="dark"] .mobile-orders-picker-sheet {
+    background: var(--card-bg, #1f2937);
+    color: var(--text, #e5e7eb);
+}
+
+/* Filter card in dark theme */
+
+[data-theme="dark"] .mobile-orders-toolbar,
+.dark .mobile-orders-toolbar,
+body.dark .mobile-orders-toolbar,
+[data-bs-theme="dark"] .mobile-orders-toolbar {
+    border-color: var(--border, #475569);
+    background: var(--card-bg, #1f2937);
+}
+
+/* Pagination stays transparent in dark theme */
+
+[data-theme="dark"] .mobile-orders-pagination,
+.dark .mobile-orders-pagination,
+body.dark .mobile-orders-pagination,
+[data-bs-theme="dark"] .mobile-orders-pagination {
+    border: 0;
+    background: transparent;
+    color: var(--text, #e5e7eb);
+    box-shadow: none;
+}
+
+[data-theme="dark"] .mobile-orders-pagination .mobile-pagination-controls strong,
+.dark .mobile-orders-pagination .mobile-pagination-controls strong,
+body.dark .mobile-orders-pagination .mobile-pagination-controls strong,
+[data-bs-theme="dark"] .mobile-orders-pagination .mobile-pagination-controls strong {
+    color: var(--text, #e5e7eb);
+}
+
+[data-theme="dark"] .mobile-orders-module input,
+[data-theme="dark"] .mobile-orders-module select,
+[data-theme="dark"] .mobile-orders-module textarea,
+[data-theme="dark"] .mobile-orders-module .mobile-orders-picker-trigger,
+.dark .mobile-orders-module input,
+.dark .mobile-orders-module select,
+.dark .mobile-orders-module textarea,
+.dark .mobile-orders-module .mobile-orders-picker-trigger,
+body.dark .mobile-orders-module input,
+body.dark .mobile-orders-module select,
+body.dark .mobile-orders-module textarea,
+body.dark .mobile-orders-module .mobile-orders-picker-trigger,
+[data-bs-theme="dark"] .mobile-orders-module input,
+[data-bs-theme="dark"] .mobile-orders-module select,
+[data-bs-theme="dark"] .mobile-orders-module textarea,
+[data-bs-theme="dark"] .mobile-orders-module .mobile-orders-picker-trigger {
+    border-color: var(--border, #475569);
+    background: var(--input-bg, #111827);
+    color: var(--text, #e5e7eb);
+}
+
+[data-theme="dark"] .mobile-orders-module .mobile-orders-back-button,
+[data-theme="dark"] .mobile-orders-module .mobile-orders-cancel-button,
+[data-theme="dark"] .mobile-orders-module .mobile-orders-filter-button,
+[data-theme="dark"] .mobile-orders-module .mobile-orders-card-actions button,
+[data-theme="dark"] .mobile-orders-module .mobile-orders-item-actions button,
+.dark .mobile-orders-module .mobile-orders-back-button,
+.dark .mobile-orders-module .mobile-orders-cancel-button,
+.dark .mobile-orders-module .mobile-orders-filter-button,
+.dark .mobile-orders-module .mobile-orders-card-actions button,
+.dark .mobile-orders-module .mobile-orders-item-actions button,
+body.dark .mobile-orders-module .mobile-orders-back-button,
+body.dark .mobile-orders-module .mobile-orders-cancel-button,
+body.dark .mobile-orders-module .mobile-orders-filter-button,
+body.dark .mobile-orders-module .mobile-orders-card-actions button,
+body.dark .mobile-orders-module .mobile-orders-item-actions button,
+[data-bs-theme="dark"] .mobile-orders-module .mobile-orders-back-button,
+[data-bs-theme="dark"] .mobile-orders-module .mobile-orders-cancel-button,
+[data-bs-theme="dark"] .mobile-orders-module .mobile-orders-filter-button,
+[data-bs-theme="dark"] .mobile-orders-module .mobile-orders-card-actions button,
+[data-bs-theme="dark"] .mobile-orders-module .mobile-orders-item-actions button {
+    border-color: var(--border, #475569);
+    background: var(--card-bg, #1f2937);
+    color: var(--text, #e5e7eb);
+}
+
+/* Keep Delete outlined in dark theme too */
+
+[data-theme="dark"] .mobile-orders-module .mobile-orders-card-actions button.danger,
+[data-theme="dark"] .mobile-orders-module .mobile-orders-item-actions button.danger,
+.dark .mobile-orders-module .mobile-orders-card-actions button.danger,
+.dark .mobile-orders-module .mobile-orders-item-actions button.danger,
+body.dark .mobile-orders-module .mobile-orders-card-actions button.danger,
+body.dark .mobile-orders-module .mobile-orders-item-actions button.danger,
+[data-bs-theme="dark"] .mobile-orders-module .mobile-orders-card-actions button.danger,
+[data-bs-theme="dark"] .mobile-orders-module .mobile-orders-item-actions button.danger {
+    border: 1px solid #b45353;
+    background: transparent;
+    color: #fca5a5;
+}
+
+[data-theme="dark"] .mobile-orders-module .mobile-orders-card-actions button.danger:hover:not(:disabled),
+[data-theme="dark"] .mobile-orders-module .mobile-orders-item-actions button.danger:hover:not(:disabled),
+.dark .mobile-orders-module .mobile-orders-card-actions button.danger:hover:not(:disabled),
+.dark .mobile-orders-module .mobile-orders-item-actions button.danger:hover:not(:disabled),
+body.dark .mobile-orders-module .mobile-orders-card-actions button.danger:hover:not(:disabled),
+body.dark .mobile-orders-module .mobile-orders-item-actions button.danger:hover:not(:disabled),
+[data-bs-theme="dark"] .mobile-orders-module .mobile-orders-card-actions button.danger:hover:not(:disabled),
+[data-bs-theme="dark"] .mobile-orders-module .mobile-orders-item-actions button.danger:hover:not(:disabled) {
+    border-color: #f87171;
+    background: rgba(127, 29, 29, 0.16);
+    color: #fecaca;
+}
+
+[data-theme="dark"] .mobile-orders-module .mobile-orders-clear-button,
+.dark .mobile-orders-module .mobile-orders-clear-button,
+body.dark .mobile-orders-module .mobile-orders-clear-button,
+[data-bs-theme="dark"] .mobile-orders-module .mobile-orders-clear-button {
+    border: 0;
+    background: transparent;
+    color: #93c5fd;
+}
+
+[data-theme="dark"] .mobile-orders-module .mobile-orders-item-entry,
+[data-theme="dark"] .mobile-orders-module .mobile-orders-details-item,
+.dark .mobile-orders-module .mobile-orders-item-entry,
+.dark .mobile-orders-module .mobile-orders-details-item,
+body.dark .mobile-orders-module .mobile-orders-item-entry,
+body.dark .mobile-orders-module .mobile-orders-details-item,
+[data-bs-theme="dark"] .mobile-orders-module .mobile-orders-item-entry,
+[data-bs-theme="dark"] .mobile-orders-module .mobile-orders-details-item {
+    border-color: var(--border, #475569);
+    background: var(--surface-bg, #111827);
+}
+
+[data-theme="dark"] .mobile-orders-module .mobile-orders-picker-options > button,
+.dark .mobile-orders-module .mobile-orders-picker-options > button,
+body.dark .mobile-orders-module .mobile-orders-picker-options > button,
+[data-bs-theme="dark"] .mobile-orders-module .mobile-orders-picker-options > button {
+    border-color: var(--border, #475569);
+    background: var(--card-bg, #1f2937);
+    color: var(--text, #e5e7eb);
+}
+
+[data-theme="dark"] .mobile-orders-module .mobile-orders-picker-options > button.selected,
+.dark .mobile-orders-module .mobile-orders-picker-options > button.selected,
+body.dark .mobile-orders-module .mobile-orders-picker-options > button.selected,
+[data-bs-theme="dark"] .mobile-orders-module .mobile-orders-picker-options > button.selected {
+    border-color: var(--primary, #60a5fa);
+    background: rgba(37, 99, 235, 0.18);
+}
+
+/* =========================================================
+   RESPONSIVE LAYOUT
+   ========================================================= */
+
+@media (min-width: 600px) {
+    .mobile-orders-page,
+    .mobile-orders-form-page,
+    .mobile-orders-details-page {
+        padding: 20px;
+    }
+
+    .mobile-orders-picker-backdrop {
+        align-items: center;
+        padding: 20px;
+    }
+
+    .mobile-orders-picker-sheet {
+        max-height: min(75vh, 650px);
+        border: 1px solid var(--border, #e0e5ec);
+        border-radius: 14px;
+    }
+
+    .mobile-orders-summary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mobile-orders-toolbar {
+        gap: 10px;
+    }
+
+    .mobile-orders-search {
+        flex: 1 1 100%;
+    }
+
+    .mobile-orders-filters,
+    .mobile-orders-filter-row {
+        flex: 1 1 100%;
+    }
+
+    .mobile-orders-form-section {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .mobile-orders-pagination {
+        align-items: flex-start;
+    }
+
+    .mobile-orders-pagination .mobile-pagination {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .mobile-orders-pagination .mobile-pagination-info {
+        justify-content: space-between;
+    }
+
+    .mobile-orders-pagination .mobile-pagination-controls {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 380px) {
+    .mobile-orders-page,
+    .mobile-orders-form-page,
+    .mobile-orders-details-page {
+        padding: 11px;
+    }
+
+    .mobile-orders-header h2,
+    .mobile-orders-form-header h2,
+    .mobile-orders-details-header h2 {
+        font-size: 18px;
+    }
+
+    .mobile-orders-back-button {
+        min-height: 35px;
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+
+    .mobile-orders-card,
+    .mobile-orders-form-section,
+    .mobile-orders-details-card {
+        padding: 11px;
+    }
+
+    .mobile-orders-toolbar {
+        padding: 10px;
+    }
+
+    .mobile-orders-card-body,
+    .mobile-orders-card-grid {
+        gap: 10px 7px;
+    }
+
+    .mobile-orders-item-card {
+        flex-direction: column;
+    }
+
+    .mobile-orders-item-actions {
+        flex-direction: row;
+        width: 100%;
+    }
+
+    .mobile-orders-item-actions button {
+        flex: 1;
+    }
+
+    .mobile-orders-details-item-values {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mobile-orders-details-actions {
+        flex-direction: column;
+    }
+
+    .mobile-orders-details-actions button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .mobile-orders-module *,
+    .mobile-orders-module *::before,
+    .mobile-orders-module *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+    

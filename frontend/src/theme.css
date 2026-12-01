@@ -1,0 +1,101 @@
+:root {
+  /* SKCP Design System — Typography */
+  --font-head: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  /* SKCP Design System — Core Colors */
+  --color-bg: #f7f8f9;
+  --color-surface: #ffffff;
+
+  --color-text-primary: #172b4d;
+  --color-text-secondary: #44546f;
+  --color-text-muted: #6b778c;
+
+  --color-primary: #0c66e4;
+  --color-success: #22a06b;
+  --color-warning: #b65c02;
+  --color-danger: #e2483d;
+  --color-purple: #6e5dc6;
+
+  /* SKCP Design System — Layout */
+  --sidebar-width: 232px;
+  --content-padding: 18px;
+
+  /* SKCP Design System — Radius */
+  --radius-small: 3px;
+  --radius-card: 8px;
+
+  /* Existing compatibility tokens */
+  --radius: var(--radius-small);
+  --radius-lg: var(--radius-card);
+  --sidebar-w: var(--sidebar-width);
+
+  /* Existing transition */
+  --transition: 0.15s ease;
+}
+
+[data-theme="dark"] {
+  --bg: #1d2125;
+  --bg2: #22272b;
+  --bg3: #282e33;
+  --bg4: #2c333a;
+  --border: rgba(255, 255, 255, 0.09);
+  --border2: rgba(255, 255, 255, 0.15);
+  --text: #b6c2cf;
+  --text2: #9fadbc;
+  --text3: #738496;
+  --accent: #579dff;
+  --accent2: #85b8ff;
+  --accent-bg: rgba(87, 157, 255, 0.15);
+  --green: #4bce97;
+  --green-bg: rgba(75, 206, 151, 0.14);
+  --green-t: #7ee2b8;
+  --amber: #e2b203;
+  --amber-bg: rgba(226, 178, 3, 0.14);
+  --amber-t: #f5cd47;
+  --red: #f87168;
+  --red-bg: rgba(248, 113, 104, 0.14);
+  --red-t: #fd9891;
+  --blue: #579dff;
+  --blue-bg: rgba(87, 157, 255, 0.14);
+  --blue-t: #85b8ff;
+  --purple: #9f8fef;
+  --purple-bg: rgba(159, 143, 239, 0.14);
+  --purple-t: #b8acf6;
+  --chart-grid: rgba(255, 255, 255, 0.06);
+  --chart-tick: #8c9bab;
+  --scroll: #3a4048;
+}
+
+[data-theme="light"] {
+  --bg: #f7f8f9;
+  --bg2: #ffffff;
+  --bg3: #f1f2f4;
+  --bg4: #dcdfe4;
+  --border: rgba(9, 30, 66, 0.13);
+  --border2: rgba(9, 30, 66, 0.2);
+  --text: #172b4d;
+  --text2: #44546f;
+  --text3: #6b778c;
+  --accent: #0c66e4;
+  --accent2: #0055cc;
+  --accent-bg: rgba(12, 102, 228, 0.08);
+  --green: #22a06b;
+  --green-bg: rgba(34, 160, 107, 0.1);
+  --green-t: #216e4e;
+  --amber: #b65c02;
+  --amber-bg: rgba(255, 171, 0, 0.14);
+  --amber-t: #974f0c;
+  --red: #e2483d;
+  --red-bg: rgba(226, 72, 61, 0.1);
+  --red-t: #ae2a19;
+  --blue: #0c66e4;
+  --blue-bg: rgba(12, 102, 228, 0.1);
+  --blue-t: #0055cc;
+  --purple: #6e5dc6;
+  --purple-bg: rgba(110, 93, 198, 0.1);
+  --purple-t: #5e4db2;
+  --chart-grid: rgba(9, 30, 66, 0.06);
+  --chart-tick: #6b778c;
+  --scroll: #c1c7d0;
+}

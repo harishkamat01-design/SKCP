@@ -1,0 +1,1350 @@
+
+/* =========================================================
+   PAYMENT ALLOCATION MOBILE MODULE
+   Sales - Follows SKCP mobile module styling conventions
+   ========================================================= */
+
+.mobile-payment-allocation,
+.mobile-payment-allocation * ,
+.mobile-allocation-form-page,
+.mobile-allocation-details-page {
+    box-sizing: border-box;
+}
+
+.mobile-payment-allocation {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 16px;
+    color: var(--text);
+}
+
+.mobile-payment-allocation button,
+.mobile-allocation-form-page button,
+.mobile-allocation-details-page button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.mobile-payment-allocation button:disabled,
+.mobile-allocation-form-page button:disabled,
+.mobile-allocation-details-page button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------
+   MODULE HEADER
+   --------------------------------------------------------- */
+
+.mobile-payment-allocation-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.mobile-payment-allocation-header > div:first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.mobile-payment-allocation-header h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.mobile-payment-allocation-header p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.mobile-allocation-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.mobile-allocation-refresh,
+.mobile-allocation-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg2);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.mobile-allocation-add {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+}
+
+/* ---------------------------------------------------------
+   SUMMARY
+   --------------------------------------------------------- */
+
+.mobile-allocation-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg2);
+}
+
+.mobile-allocation-summary span {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.mobile-allocation-summary strong {
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* ---------------------------------------------------------
+   SEARCH AND FILTER TOOLBAR
+   --------------------------------------------------------- */
+
+.mobile-allocation-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 16px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg2);
+}
+
+.mobile-allocation-filter-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.mobile-allocation-filter-heading span {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.mobile-allocation-clear-button {
+    min-height: 32px;
+    padding: 5px 9px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.mobile-allocation-clear-button:active {
+    opacity: 0.7;
+}
+
+.mobile-allocation-search {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.mobile-allocation-search::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+}
+
+.mobile-allocation-search:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+/* ---------------------------------------------------------
+   STATUS FILTER
+   --------------------------------------------------------- */
+
+.mobile-allocation-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    min-width: 0;
+}
+
+.mobile-allocation-picker-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+}
+
+.mobile-allocation-picker-trigger span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mobile-allocation-picker-trigger span:last-child {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.mobile-allocation-picker-trigger:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------
+   DATE FILTERS
+   --------------------------------------------------------- */
+
+.mobile-allocation-date-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+.mobile-allocation-date-filters > div,
+.mobile-allocation-date-filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.mobile-allocation-date-filters label,
+.mobile-allocation-date-filters span {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-allocation-date-filters input {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 9px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.mobile-allocation-date-filters input:focus {
+    border-color: var(--accent);
+}
+
+.mobile-allocation-filter-error {
+    margin: 0;
+    color: #d33b3b;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* ---------------------------------------------------------
+   SORTING
+   --------------------------------------------------------- */
+
+.mobile-allocation-sort-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+}
+
+.mobile-allocation-sort-row label {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-allocation-sort-direction {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.mobile-allocation-sort-direction:active {
+    background: var(--bg2);
+}
+
+.mobile-allocation-sort-direction:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------
+   PDF DOWNLOAD
+   --------------------------------------------------------- */
+
+.mobile-allocation-pdf-row {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 16px;
+}
+
+.mobile-allocation-pdf-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 11px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 9px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.mobile-allocation-pdf-button:active {
+    opacity: 0.85;
+}
+
+.mobile-allocation-pdf-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------
+   BOTTOM-SHEET PICKERS
+   --------------------------------------------------------- */
+
+.mobile-allocation-picker-backdrop {
+    position: fixed;
+    z-index: 1200;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.48);
+    animation: mobileAllocationPickerFadeIn 0.18s ease-out;
+}
+
+.mobile-allocation-picker-sheet {
+    width: 100%;
+    max-width: 520px;
+    max-height: 75vh;
+    max-height: 75dvh;
+    overflow: hidden;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+    border: 1px solid var(--border);
+    border-bottom: 0;
+    border-radius: 18px 18px 0 0;
+    background: var(--bg2);
+    color: var(--text);
+    box-shadow: 0 -5px 24px rgba(0, 0, 0, 0.18);
+    animation: mobileAllocationPickerSlideUp 0.22s ease-out;
+}
+
+.mobile-allocation-picker-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.mobile-allocation-picker-heading h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.mobile-allocation-picker-heading button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 23px;
+    line-height: 1;
+}
+
+.mobile-allocation-picker-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: calc(75vh - 90px);
+    max-height: calc(75dvh - 90px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 2px 2px 8px;
+}
+
+.mobile-allocation-picker-options button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+}
+
+.mobile-allocation-picker-options button.selected {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+    color: var(--text);
+    font-weight: 700;
+}
+
+.mobile-allocation-picker-options button:active {
+    border-color: var(--accent);
+}
+
+@keyframes mobileAllocationPickerFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes mobileAllocationPickerSlideUp {
+    from {
+        transform: translateY(24px);
+        opacity: 0.8;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ---------------------------------------------------------
+   LOADING, ERROR AND EMPTY STATES
+   --------------------------------------------------------- */
+
+.mobile-allocation-message,
+.mobile-allocation-empty {
+    padding: 28px 16px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    background: var(--bg2);
+    color: var(--muted);
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.mobile-allocation-error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 11px 13px;
+    border: 1px solid #e6a2a2;
+    border-radius: 9px;
+    background: color-mix(in srgb, #dc4444 9%, var(--bg));
+    color: #c62828;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.mobile-allocation-error button {
+    min-height: 32px;
+    padding: 5px 10px;
+    border: 1px solid #e6a2a2;
+    border-radius: 7px;
+    background: var(--bg);
+    color: #c62828;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ---------------------------------------------------------
+   ALLOCATION LIST
+   --------------------------------------------------------- */
+
+.mobile-allocation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.mobile-allocation-card {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg2);
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.035);
+}
+
+.mobile-allocation-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+}
+
+.mobile-allocation-card-header > div {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-width: 0;
+}
+
+.mobile-allocation-label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.mobile-allocation-card-header strong {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.mobile-allocation-status {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: #e2f5e9;
+    color: #218344;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.mobile-allocation-customer {
+    margin-top: 9px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.mobile-allocation-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 12px;
+    margin-top: 13px;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+}
+
+.mobile-allocation-details > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.mobile-allocation-details span {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.mobile-allocation-details strong {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.mobile-allocation-details strong.mobile-allocation-amount {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* ---------------------------------------------------------
+   CARD ACTIONS
+   --------------------------------------------------------- */
+
+.mobile-allocation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.mobile-allocation-actions button {
+    flex: 1 1 0;
+    min-width: 65px;
+    min-height: 36px;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-allocation-actions button:active {
+    border-color: var(--accent);
+}
+
+.mobile-allocation-actions button.mobile-allocation-delete {
+    border-color: #e4b0b0;
+    color: #c62828;
+}
+
+/* ---------------------------------------------------------
+   PAGINATION
+   --------------------------------------------------------- */
+
+.mobile-allocation-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.mobile-allocation-pagination button,
+.mobile-allocation-pagination select {
+    min-height: 36px;
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg2);
+    color: var(--text);
+    font-size: 12px;
+}
+
+.mobile-allocation-pagination button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------
+   TOAST
+   --------------------------------------------------------- */
+
+.mobile-allocation-toast {
+    position: fixed;
+    z-index: 1100;
+    right: 16px;
+    bottom: 22px;
+    left: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg2);
+    color: var(--text);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.16);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mobile-allocation-toast button {
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 20px;
+}
+
+/* ---------------------------------------------------------
+   FORM PAGE
+   --------------------------------------------------------- */
+
+.mobile-allocation-form-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 16px;
+    color: var(--text);
+}
+
+.mobile-allocation-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.mobile-allocation-form-header > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.mobile-allocation-form-header h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.mobile-allocation-form-header p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.mobile-allocation-back {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg2);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mobile-allocation-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.mobile-allocation-form-section {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg2);
+}
+
+.mobile-allocation-form-section h3 {
+    margin: 0 0 14px;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.mobile-allocation-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    margin-bottom: 14px;
+}
+
+.mobile-allocation-field:last-child {
+    margin-bottom: 0;
+}
+
+.mobile-allocation-field label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mobile-allocation-field input,
+.mobile-allocation-field select,
+.mobile-allocation-field textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.mobile-allocation-field textarea {
+    min-height: 82px;
+    resize: vertical;
+}
+
+.mobile-allocation-field input:focus,
+.mobile-allocation-field select:focus,
+.mobile-allocation-field textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.mobile-allocation-field input:disabled,
+.mobile-allocation-field select:disabled,
+.mobile-allocation-field textarea:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.mobile-allocation-info-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+}
+
+.mobile-allocation-info-card span {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.mobile-allocation-info-card strong {
+    color: var(--text);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.mobile-allocation-field-error {
+    margin: 5px 0 0;
+    color: #c62828;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.mobile-allocation-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 4px 0 18px;
+}
+
+.mobile-allocation-form-actions button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.mobile-allocation-cancel {
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    color: var(--text);
+}
+
+.mobile-allocation-save {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+}
+
+/* ---------------------------------------------------------
+   DETAILS PAGE
+   --------------------------------------------------------- */
+
+.mobile-allocation-details-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 16px;
+    color: var(--text);
+}
+
+.mobile-allocation-details-panel {
+    min-width: 0;
+    margin-bottom: 14px;
+    padding: 15px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg2);
+}
+
+.mobile-allocation-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.mobile-allocation-details-header h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.mobile-allocation-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+}
+
+.mobile-allocation-detail-item {
+    min-width: 0;
+}
+
+.mobile-allocation-detail-item span {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.mobile-allocation-detail-item strong {
+    display: block;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.mobile-allocation-remarks {
+    margin: 0;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+   --------------------------------------------------------- */
+
+@media (min-width: 600px) {
+    .mobile-payment-allocation,
+    .mobile-allocation-form-page,
+    .mobile-allocation-details-page {
+        padding: 20px;
+    }
+
+    .mobile-allocation-date-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mobile-allocation-picker-backdrop {
+        align-items: center;
+        padding: 20px;
+    }
+
+    .mobile-allocation-picker-sheet {
+        max-height: 70vh;
+        max-height: 70dvh;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding-bottom: 18px;
+    }
+
+    .mobile-allocation-picker-options {
+        max-height: calc(70vh - 90px);
+        max-height: calc(70dvh - 90px);
+    }
+
+    .mobile-allocation-details-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 360px) {
+    .mobile-payment-allocation,
+    .mobile-allocation-form-page,
+    .mobile-allocation-details-page {
+        padding: 12px;
+    }
+
+    .mobile-payment-allocation-header {
+        align-items: flex-start;
+    }
+
+    .mobile-allocation-header-actions {
+        width: 100%;
+    }
+
+    .mobile-allocation-header-actions button {
+        flex: 1;
+    }
+
+    .mobile-allocation-card {
+        padding: 11px;
+    }
+
+    .mobile-allocation-card-header {
+        gap: 7px;
+    }
+
+    .mobile-allocation-status {
+        padding: 4px 7px;
+        font-size: 9px;
+    }
+
+    .mobile-allocation-details {
+        gap: 10px;
+    }
+
+    .mobile-allocation-form-actions {
+        gap: 8px;
+    }
+
+    .mobile-allocation-form-actions button {
+        padding-right: 8px;
+        padding-left: 8px;
+        font-size: 13px;
+    }
+}
+
+/* ---------------------------------------------------------
+   WIDTH AND OVERFLOW PROTECTION
+   --------------------------------------------------------- */
+
+.mobile-payment-allocation,
+.mobile-allocation-toolbar,
+.mobile-allocation-card,
+.mobile-allocation-form-page,
+.mobile-allocation-form-section,
+.mobile-allocation-details-page,
+.mobile-allocation-details-panel {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.mobile-allocation-search,
+.mobile-allocation-date-filters input,
+.mobile-allocation-field input,
+.mobile-allocation-field select,
+.mobile-allocation-field textarea {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   PAYMENT ALLOCATION DETAILS PAGE
+   ========================================================= */
+
+.mobile-allocation-details-page {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 4px 0 24px;
+}
+
+/* Page heading and Back button */
+
+.mobile-allocation-details-page-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.mobile-allocation-details-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.mobile-allocation-details-heading h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-primary, #1f2937);
+}
+
+.mobile-allocation-details-heading p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-secondary, #6b7280);
+}
+
+.mobile-allocation-details-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 8px 16px;
+    border: 1px solid var(--border-color, #d1d5db);
+    border-radius: 8px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text-primary, #374151);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.mobile-allocation-details-back:hover {
+    background: var(--hover-bg, #f3f4f6);
+    border-color: var(--primary-color, #2563eb);
+}
+
+.mobile-allocation-details-back span {
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* Information card */
+
+.mobile-allocation-information-card {
+    width: 100%;
+    padding: 22px;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 12px;
+    background: var(--card-bg, #ffffff);
+    box-shadow: var(--card-shadow, 0 2px 8px rgba(0, 0, 0, 0.04));
+}
+
+.mobile-allocation-information-header {
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.mobile-allocation-information-header h3 {
+    margin: 0;
+    color: var(--text-primary, #1f2937);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Allocation details — label and value side by side */
+
+.mobile-allocation-information-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.mobile-allocation-information-item {
+    display: grid;
+    grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 24px;
+    min-width: 0;
+}
+
+.mobile-allocation-information-item span {
+    color: var(--text-secondary, #6b7280);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.mobile-allocation-information-item strong {
+    color: var(--text-primary, #1f2937);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Remarks */
+
+.mobile-allocation-information-remarks {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-color, #e5e7eb);
+}
+
+.mobile-allocation-information-remarks p {
+    margin: 0;
+    color: var(--text-primary, #1f2937);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Dark mode */
+
+.dark .mobile-allocation-information-card,
+[data-theme="dark"] .mobile-allocation-information-card {
+    background: var(--card-bg, #1f2937);
+    border-color: var(--border-color, #374151);
+}
+
+.dark .mobile-allocation-details-heading h2,
+.dark .mobile-allocation-information-header h3,
+.dark .mobile-allocation-information-item strong,
+.dark .mobile-allocation-information-remarks p,
+[data-theme="dark"] .mobile-allocation-details-heading h2,
+[data-theme="dark"] .mobile-allocation-information-header h3,
+[data-theme="dark"] .mobile-allocation-information-item strong,
+[data-theme="dark"] .mobile-allocation-information-remarks p {
+    color: var(--text-primary, #f9fafb);
+}
+
+.dark .mobile-allocation-details-heading p,
+.dark .mobile-allocation-information-item span,
+.dark .mobile-allocation-information-remarks > span,
+[data-theme="dark"] .mobile-allocation-details-heading p,
+[data-theme="dark"] .mobile-allocation-information-item span,
+[data-theme="dark"] .mobile-allocation-information-remarks > span {
+    color: var(--text-secondary, #9ca3af);
+}
+
+.dark .mobile-allocation-details-back,
+[data-theme="dark"] .mobile-allocation-details-back {
+    background: var(--card-bg, #1f2937);
+    color: var(--text-primary, #f9fafb);
+    border-color: var(--border-color, #374151);
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    .mobile-allocation-details-page {
+        gap: 16px;
+    }
+
+    .mobile-allocation-details-page-header {
+        align-items: flex-start;
+    }
+
+    .mobile-allocation-details-heading h2 {
+        font-size: 19px;
+    }
+
+    .mobile-allocation-details-heading p {
+        font-size: 13px;
+    }
+
+    .mobile-allocation-information-card {
+        padding: 17px;
+    }
+
+    .mobile-allocation-information-grid {
+        grid-template-columns: 1fr;
+        row-gap: 18px;
+    }
+
+    .mobile-allocation-information-header {
+        margin-bottom: 18px;
+    }
+}

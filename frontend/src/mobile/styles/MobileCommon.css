@@ -1,0 +1,359 @@
+
+/* =========================================
+   MOBILE COMMON COMPONENTS
+   Shared across all Mobile modules
+========================================= */
+
+/* PAGE HEADER */
+
+.mobile-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.mobile-page-header-main {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 9px;
+}
+
+.mobile-page-heading {
+  min-width: 0;
+}
+
+.mobile-page-heading h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mobile-page-heading p {
+  margin: 4px 0 0;
+  color: var(--text2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Compact back button — matches theme toggle */
+
+.mobile-page-back {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg2);
+  color: var(--text);
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mobile-page-back:active {
+  opacity: 0.7;
+}
+
+.mobile-page-back:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mobile-page-header-action {
+  flex: 0 0 auto;
+}
+
+/* SEARCH BAR */
+
+.mobile-search-bar {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  gap: 10px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg2);
+}
+
+.mobile-search-icon {
+  color: var(--text3);
+  font-size: 23px;
+  line-height: 1;
+}
+
+.mobile-search-bar input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.mobile-search-bar input::placeholder {
+  color: var(--text3);
+}
+
+.mobile-search-bar input:focus-visible {
+  outline: none;
+}
+
+.mobile-search-clear {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg3);
+  color: var(--text2);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* FORM ACTIONS */
+
+.mobile-form-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.mobile-form-actions button {
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.mobile-form-cancel {
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--text);
+}
+
+.mobile-form-submit {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.mobile-form-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* CONFIRM DIALOG */
+
+.mobile-dialog-overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.mobile-confirm-dialog {
+  width: 100%;
+  max-width: 360px;
+  padding: 24px 20px 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--bg2);
+  text-align: center;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.2);
+}
+
+.mobile-dialog-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.mobile-confirm-dialog h3 {
+  margin: 0 0 9px;
+  color: var(--text);
+  font-size: 18px;
+}
+
+.mobile-confirm-dialog p {
+  margin: 0;
+  color: var(--text2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mobile-dialog-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.mobile-dialog-actions button {
+  min-height: 44px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mobile-dialog-cancel {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.mobile-dialog-confirm {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.mobile-dialog-confirm.danger {
+  border-color: var(--red);
+  background: var(--red);
+}
+
+.mobile-dialog-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 360px) {
+  .mobile-page-header {
+    gap: 8px;
+  }
+
+  .mobile-page-header-main {
+    gap: 7px;
+  }
+
+  .mobile-page-heading h2 {
+    font-size: 17px;
+  }
+
+  .mobile-form-actions {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}
+
+/* =========================================
+   MOBILE TOAST NOTIFICATIONS
+   Shared success and error feedback
+========================================= */
+
+.mobile-toast {
+  position: fixed;
+  z-index: 1200;
+  top: max(16px, env(safe-area-inset-top));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: calc(100% - 32px);
+  max-width: 420px;
+  min-height: 54px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--bg2);
+  color: var(--text);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+  transform: translateX(-50%);
+  animation: mobile-toast-enter 0.2s ease-out;
+}
+
+.mobile-toast-success {
+  border-left: 4px solid var(--green);
+}
+
+.mobile-toast-error {
+  border-left: 4px solid var(--red);
+}
+
+.mobile-toast-icon {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green-bg);
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.mobile-toast-error .mobile-toast-icon {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.mobile-toast-message {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.mobile-toast-close {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text2);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@keyframes mobile-toast-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-toast {
+    animation: none;
+  }
+}

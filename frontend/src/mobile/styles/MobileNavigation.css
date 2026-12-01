@@ -1,0 +1,74 @@
+﻿.mobile-navigation {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  width: 100%;
+  min-height: 66px;
+  padding: 7px 8px max(7px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--mobile-nav-border, #e8edf3);
+  background: var(--mobile-nav-bg, #ffffff);
+  box-sizing: border-box;
+}
+
+.mobile-navigation *,
+.mobile-navigation *::before,
+.mobile-navigation *::after {
+  box-sizing: border-box;
+}
+
+.mobile-navigation-item {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--mobile-nav-muted, #667085);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-navigation-item.active {
+  background: var(--mobile-nav-active-bg, #edf4fc);
+  color: var(--mobile-nav-active, #1769aa);
+}
+
+.mobile-navigation-icon {
+  font-size: 21px;
+  line-height: 1;
+}
+
+.mobile-navigation-label {
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobile-navigation-item:focus-visible {
+  outline: 2px solid #1769aa;
+  outline-offset: -2px;
+}
+
+.dark .mobile-navigation {
+  --mobile-nav-bg: #111827;
+  --mobile-nav-border: #293548;
+  --mobile-nav-muted: #a6b3c5;
+  --mobile-nav-active: #80b9f2;
+  --mobile-nav-active-bg: #1c2b43;
+}

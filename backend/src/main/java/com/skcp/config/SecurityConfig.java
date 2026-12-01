@@ -38,6 +38,7 @@ public class SecurityConfig
                                 "/actuator/health"
                         ).permitAll()
 
+                        .requestMatchers("/api/users/**").hasRole("ADMIN") /*  only Admin can add or delete(inactivate) the user  */
                         .anyRequest().authenticated()
                 )
 

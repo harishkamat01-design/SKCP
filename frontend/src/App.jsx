@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from "react";
+﻿
+import { useEffect, useState } from "react";
 import Login from "./components/auth/Login";
 
 import Customer from "./components/master-data/customer/Customer";
@@ -24,6 +25,7 @@ import Payment from "./components/payment/payment/Payment";
 import PaymentAllocation from "./components/payment/paymentallocation/PaymentAllocation";
 
 import Dashboard from "./components/application/dashboard/Dashboard";
+import MobileHome from "./mobile/pages/MobileHome";
 import Reports from "./components/application/reports/Reports";
 import Statements from "./components/application/statements/Statements";
 import Settings from "./components/application/settings/Settings";
@@ -35,6 +37,7 @@ import NavIcon from "./components/ui/NavIcon";
 
 function App() {
   const [activeSection, setActiveSection] = useState("dashboard");
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [paymentContext, setPaymentContext] = useState(null);
 
   const [isDark, setIsDark] = useState(
@@ -53,12 +56,11 @@ function App() {
     sessionStorage.removeItem("skcp_role");
     sessionStorage.removeItem("skcp_user_id");
 
-    // Reset application navigation and context.
     setActiveSection("dashboard");
     setPaymentContext(null);
-
+    setIsMobileSidebarOpen(false);
     setIsAuthenticated(false);
-};
+  };
 
   useEffect(() => {
     document.documentElement.setAttribute(
@@ -74,6 +76,7 @@ function App() {
 
     setPaymentContext(context);
     setActiveSection("payment");
+    setIsMobileSidebarOpen(false);
   };
 
   const handleSectionChange = (section) => {
@@ -82,6 +85,7 @@ function App() {
     }
 
     setActiveSection(section);
+    setIsMobileSidebarOpen(false);
   };
 
   // ==================================================
@@ -196,7 +200,14 @@ function App() {
       case "payment-allocation":
         return <PaymentAllocation />;
       case "dashboard":
-        return <Dashboard onNavigate={handleSectionChange} />;
+        return (
+          <>
+            <div className="mobile-dashboard-desktop">
+              <Dashboard onNavigate={handleSectionChange} />
+            </div>
+            <MobileHome onNavigate={handleSectionChange} />
+          </>
+        );
       case "reports":
         return <Reports />;
       case "statements":
@@ -280,10 +291,11 @@ function App() {
         isDark={isDark}
         setIsDark={setIsDark}
         onLogin={() => {
-    setActiveSection("dashboard");
-    setPaymentContext(null);
-    setIsAuthenticated(true);
-}}
+          setActiveSection("dashboard");
+          setPaymentContext(null);
+          setIsMobileSidebarOpen(false);
+          setIsAuthenticated(true);
+        }}
       />
     );
   }
@@ -297,7 +309,7 @@ function App() {
   return (
     <div className={isDark ? "app dark" : "app"}>
       <main className="main">
-        {/* SKCP TOPBAR — ONE OUTER TILE, THREE INNER SECTIONS */}
+        {/* SKCP TOPBAR */}
         <header className="topbar">
           {/* SECTION 1: COMPANY BRAND + LANGUAGE SELECTION */}
           <div className="topbar-brand">
@@ -347,8 +359,21 @@ function App() {
             </div>
           </div>
 
-          {/* SECTION 2: CURRENT MODULE */}
+          {/* SECTION 2: CURRENT MODULE + MOBILE MENU */}
           <div className="topbar-navigation">
+            <button
+              type="button"
+              className="mobile-menu-button"
+              onClick={() => setIsMobileSidebarOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={isMobileSidebarOpen}
+              aria-controls="skcp-mobile-sidebar"
+            >
+              <span />
+              <span />
+              <span />
+            </button>
+
             <div className="topbar-title">
               <NavIcon type={getPageIcon()} />
               <span>{getPageTitle()}</span>
@@ -389,6 +414,15 @@ function App() {
 
         {/* SIDEBAR AND APPLICATION CONTENT */}
         <section className="content">
+          {isMobileSidebarOpen && (
+            <button
+              type="button"
+              className="mobile-sidebar-backdrop"
+              onClick={() => setIsMobileSidebarOpen(false)}
+              aria-label="Close navigation menu"
+            />
+          )}
+
           <Sidebar
             isDark={isDark}
             setIsDark={setIsDark}
@@ -397,6 +431,10 @@ function App() {
             setActiveSection={handleSectionChange}
             activeSection={activeSection}
             onLogout={handleLogout}
+            isMobileSidebarOpen={isMobileSidebarOpen}
+            onCloseMobileSidebar={() =>
+              setIsMobileSidebarOpen(false)
+            }
           />
 
           <div className="application-content">
@@ -409,3 +447,4 @@ function App() {
 }
 
 export default App;
+

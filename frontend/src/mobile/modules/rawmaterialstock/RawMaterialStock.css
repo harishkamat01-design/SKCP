@@ -1,0 +1,1219 @@
+
+/* =========================================================
+   RAW MATERIAL STOCK - MOBILE MODULE
+   Inventory - Blue Theme
+   ========================================================= */
+
+.mobile-raw-material-stock-module,
+.mobile-raw-material-stock-module *,
+.mobile-raw-material-stock-module *::before,
+.mobile-raw-material-stock-module *::after {
+    box-sizing: border-box;
+}
+
+.mobile-raw-material-stock-module {
+    --raw-stock-accent: #2563eb;
+    --raw-stock-accent-hover: #1d4ed8;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    color: var(--text);
+}
+
+/* ---------------------------------------------------------
+   PAGE LAYOUT
+   --------------------------------------------------------- */
+
+.mobile-raw-material-stock-page,
+.mobile-raw-material-stock-form-page,
+.mobile-raw-material-stock-details {
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+    color: var(--text);
+}
+
+/* ---------------------------------------------------------
+   PAGE AND FORM HEADERS
+   --------------------------------------------------------- */
+
+.mobile-raw-material-stock-page-header,
+.mobile-raw-material-stock-form-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 16px;
+}
+
+.mobile-raw-material-stock-page-header {
+    align-items: center;
+}
+
+.mobile-raw-material-stock-form-header {
+    align-items: flex-start;
+}
+
+.mobile-raw-material-stock-page-header > div,
+.mobile-raw-material-stock-form-header > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.mobile-raw-material-stock-page-header h2,
+.mobile-raw-material-stock-form-header h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.mobile-raw-material-stock-page-header p,
+.mobile-raw-material-stock-form-header p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.mobile-raw-material-stock-back-button {
+    flex-shrink: 0;
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg2);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mobile-raw-material-stock-back-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.mobile-raw-material-stock-add-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid var(--raw-stock-accent);
+    border-radius: 9px;
+    background: var(--raw-stock-accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.mobile-raw-material-stock-add-button:active {
+    background: var(--raw-stock-accent-hover);
+    border-color: var(--raw-stock-accent-hover);
+}
+
+/* ---------------------------------------------------------
+   TOOLBAR AND FILTERS
+   --------------------------------------------------------- */
+
+.mobile-raw-material-stock-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg2);
+}
+
+.mobile-raw-material-stock-filter-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.mobile-raw-material-stock-filter-heading button {
+    flex-shrink: 0;
+    min-height: 32px;
+    padding: 5px 11px;
+    border: 1px solid color-mix(in srgb, var(--raw-stock-accent) 35%, var(--border));
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--raw-stock-accent) 9%, var(--bg));
+    color: var(--raw-stock-accent);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mobile-raw-material-stock-filter-heading button:active {
+    opacity: 0.75;
+}
+
+.mobile-raw-material-stock-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-raw-material-stock-search {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.mobile-raw-material-stock-search:focus {
+    border-color: var(--raw-stock-accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--raw-stock-accent) 15%, transparent);
+}
+
+.mobile-raw-material-stock-filter-field select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 34px 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.mobile-raw-material-stock-filter-field select:focus {
+    border-color: var(--raw-stock-accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--raw-stock-accent) 15%, transparent);
+}
+
+.mobile-raw-material-stock-date-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+}
+
+.mobile-raw-material-stock-date-filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-raw-material-stock-date-filters input {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.mobile-raw-material-stock-date-filters input:focus {
+    outline: none;
+    border-color: var(--raw-stock-accent);
+}
+
+.mobile-raw-material-stock-sort-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+}
+
+.mobile-raw-material-stock-sort-row label {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mobile-raw-material-stock-sort-row select {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.mobile-raw-material-stock-sort-row select:focus {
+    outline: none;
+    border-color: var(--raw-stock-accent);
+}
+
+.mobile-raw-material-stock-sort-direction {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    min-height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mobile-raw-material-stock-sort-direction:active {
+    background: var(--bg2);
+}
+
+/* ---------------------------------------------------------
+   PDF DOWNLOAD
+   --------------------------------------------------------- */
+
+.mobile-raw-material-stock-pdf-row {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 16px;
+}
+
+.mobile-raw-material-stock-pdf-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 11px 14px;
+    border: 1px solid var(--raw-stock-accent);
+    border-radius: 9px;
+    background: var(--raw-stock-accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.mobile-raw-material-stock-pdf-button:active {
+    opacity: 0.85;
+}
+
+.mobile-raw-material-stock-pdf-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------
+   RESULTS AND STATES
+   --------------------------------------------------------- */
+
+.mobile-raw-material-stock-results {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.mobile-raw-material-stock-state,
+.mobile-raw-material-stock-empty-state {
+    padding: 30px 16px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    background: var(--bg2);
+    color: var(--muted);
+    text-align: center;
+    font-size: 14px;
+}
+
+.mobile-raw-material-stock-empty-state strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text);
+    font-size: 15px;
+}
+
+.mobile-raw-material-stock-empty-state p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.mobile-raw-material-stock-error {
+    margin-bottom: 14px;
+    padding: 11px 13px;
+    border: 1px solid #e6a2a2;
+    border-radius: 9px;
+    background: color-mix(in srgb, #dc4444 9%, var(--bg));
+    color: #c62828;
+    font-size: 13px;
+}
+
+/* ---------------------------------------------------------
+   STOCK CARDS
+   --------------------------------------------------------- */
+
+.mobile-raw-material-stock-card {
+    min-width: 0;
+    margin-bottom: 12px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg2);
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.035);
+}
+
+.mobile-raw-material-stock-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 11px;
+    min-width: 0;
+}
+
+.mobile-raw-material-stock-identity {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.mobile-raw-material-stock-avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid color-mix(in srgb, var(--raw-stock-accent) 25%, var(--border));
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--raw-stock-accent) 12%, var(--bg));
+    color: var(--raw-stock-accent);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.mobile-raw-material-stock-identity-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.mobile-raw-material-stock-identity-text strong {
+    overflow-wrap: anywhere;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.mobile-raw-material-stock-identity-text span {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.mobile-raw-material-stock-status {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.mobile-raw-material-stock-status.active,
+.mobile-raw-material-stock-status.normal,
+.mobile-raw-material-stock-status.sufficient {
+    background: #e2f5e9;
+    color: #218344;
+}
+
+.mobile-raw-material-stock-status.inactive,
+.mobile-raw-material-stock-status.deleted {
+    background: #fce8e8;
+    color: #bd3434;
+}
+
+.mobile-raw-material-stock-status.low,
+.mobile-raw-material-stock-status.low-stock {
+    background: #fff3d6;
+    color: #946200;
+}
+
+.mobile-raw-material-stock-card-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+}
+
+.mobile-raw-material-stock-card-details > div {
+    min-width: 0;
+}
+
+.mobile-raw-material-stock-card-details span {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.mobile-raw-material-stock-card-details strong {
+    display: block;
+    overflow-wrap: anywhere;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ---------------------------------------------------------
+   STOCK CARD ACTIONS
+   --------------------------------------------------------- */
+
+.mobile-raw-material-stock-card-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.mobile-raw-material-stock-card-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 6px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mobile-raw-material-stock-card-actions button.delete {
+    border-color: #e4b0b0;
+    color: #c62828;
+}
+
+.mobile-raw-material-stock-card-actions button:active {
+    opacity: 0.8;
+}
+
+.mobile-raw-material-stock-card-actions button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------
+   PAGINATION
+   --------------------------------------------------------- */
+
+.mobile-raw-material-stock-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.mobile-raw-material-stock-pagination button,
+.mobile-raw-material-stock-pagination select {
+    min-height: 36px;
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.mobile-raw-material-stock-pagination button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------
+   FORM
+   --------------------------------------------------------- */
+
+.mobile-raw-material-stock-form-page form,
+.mobile-raw-material-stock-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.mobile-raw-material-stock-form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg2);
+}
+
+.mobile-raw-material-stock-form-section h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.mobile-raw-material-stock-form-section > p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.mobile-raw-material-stock-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mobile-raw-material-stock-form input,
+.mobile-raw-material-stock-form select,
+.mobile-raw-material-stock-form textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.mobile-raw-material-stock-form textarea {
+    min-height: 82px;
+    resize: vertical;
+}
+
+.mobile-raw-material-stock-form input:focus,
+.mobile-raw-material-stock-form select:focus,
+.mobile-raw-material-stock-form textarea:focus {
+    border-color: var(--raw-stock-accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--raw-stock-accent) 15%, transparent);
+}
+
+.mobile-raw-material-stock-form input:disabled,
+.mobile-raw-material-stock-form select:disabled,
+.mobile-raw-material-stock-form textarea:disabled,
+.mobile-raw-material-stock-form input[readonly] {
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+.mobile-raw-material-stock-form input.has-error,
+.mobile-raw-material-stock-form select.has-error,
+.mobile-raw-material-stock-form textarea.has-error {
+    border-color: #d33b3b;
+}
+
+/* Raw Material Picker Trigger */
+
+.mobile-raw-material-stock-picker-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.mobile-raw-material-stock-picker-trigger span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mobile-raw-material-stock-picker-trigger span:last-child {
+    flex-shrink: 0;
+    color: var(--muted);
+}
+
+.mobile-raw-material-stock-picker-trigger:focus {
+    outline: none;
+    border-color: var(--raw-stock-accent);
+}
+
+.mobile-raw-material-stock-picker-trigger:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Raw Material Picker Bottom Sheet */
+
+.mobile-raw-material-stock-picker-backdrop {
+    position: fixed;
+    z-index: 1200;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.48);
+}
+
+.mobile-raw-material-stock-picker-sheet {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 520px;
+    max-height: 75vh;
+    max-height: 75dvh;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-bottom: 0;
+    border-radius: 18px 18px 0 0;
+    background: var(--bg2);
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.16);
+}
+
+.mobile-raw-material-stock-picker-heading {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.mobile-raw-material-stock-picker-heading button {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.mobile-raw-material-stock-picker-options {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px 12px 20px;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.mobile-raw-material-stock-picker-options button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.mobile-raw-material-stock-picker-options button.selected {
+    background: color-mix(in srgb, var(--raw-stock-accent) 12%, var(--bg));
+    color: var(--raw-stock-accent);
+    font-weight: 700;
+}
+
+.mobile-raw-material-stock-picker-options button > span {
+    flex-shrink: 0;
+    color: var(--raw-stock-accent);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.mobile-raw-material-stock-picker-options button:active {
+    background: color-mix(in srgb, var(--raw-stock-accent) 12%, var(--bg));
+}
+
+.mobile-raw-material-stock-picker-options button:focus-visible {
+    outline: 2px solid var(--raw-stock-accent);
+    outline-offset: -2px;
+}
+
+
+/* Form Actions */
+
+.mobile-raw-material-stock-form-actions {
+    display: flex;
+    gap: 10px;
+    padding: 4px 0 18px;
+}
+
+.mobile-raw-material-stock-form-actions button {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mobile-raw-material-stock-form-actions button.secondary {
+    background: var(--bg2);
+    color: var(--text);
+}
+
+.mobile-raw-material-stock-form-actions button.primary {
+    border-color: var(--raw-stock-accent);
+    background: var(--raw-stock-accent);
+    color: #fff;
+}
+
+.mobile-raw-material-stock-form-actions button.primary:disabled {
+    border-color: var(--raw-stock-accent);
+    background: var(--raw-stock-accent);
+    color: #fff;
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.mobile-raw-material-stock-form-actions button:disabled {
+    cursor: not-allowed;
+}
+
+
+/* ---------------------------------------------------------
+   DETAILS
+   --------------------------------------------------------- */
+
+.mobile-raw-material-stock-details-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.mobile-raw-material-stock-details-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.mobile-raw-material-stock-details-title h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.mobile-raw-material-stock-details-title p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.mobile-raw-material-stock-details-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+}
+
+.mobile-raw-material-stock-details-actions button {
+    min-height: 40px;
+    padding: 8px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mobile-raw-material-stock-details-actions .mobile-raw-material-stock-back-btn {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.mobile-raw-material-stock-details-actions .mobile-raw-material-stock-edit-btn {
+    border-color: var(--raw-stock-accent);
+    background: var(--raw-stock-accent);
+    color: #fff;
+}
+
+.mobile-raw-material-stock-detail-card {
+    overflow: hidden;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg2);
+}
+
+.mobile-raw-material-stock-detail-card h3 {
+    margin: 0;
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--raw-stock-accent);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.mobile-raw-material-stock-detail-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 0 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+
+.mobile-raw-material-stock-detail-row:last-child {
+    border-bottom: 0;
+}
+
+.mobile-raw-material-stock-detail-label {
+    flex: 0 0 42%;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.mobile-raw-material-stock-detail-value {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: right;
+}
+
+.mobile-raw-material-stock-notes {
+    padding: 12px 16px 15px;
+}
+
+.mobile-raw-material-stock-notes p {
+    margin: 7px 0 0;
+    overflow-wrap: anywhere;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   DELETE CONFIRMATION DIALOG
+   --------------------------------------------------------- */
+
+.mobile-raw-material-stock-dialog-backdrop {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.48);
+}
+
+.mobile-raw-material-stock-dialog {
+    width: 100%;
+    max-width: 380px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg2);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.mobile-raw-material-stock-dialog h3 {
+    margin: 0 0 9px;
+    color: var(--text);
+    font-size: 17px;
+}
+
+.mobile-raw-material-stock-dialog p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.mobile-raw-material-stock-dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.mobile-raw-material-stock-dialog-actions button {
+    min-width: 90px;
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mobile-raw-material-stock-dialog-actions button.delete {
+    border-color: #c62828;
+    background: #c62828;
+    color: #fff;
+}
+
+.mobile-raw-material-stock-dialog-actions button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------
+   TOAST
+   --------------------------------------------------------- */
+
+.mobile-raw-material-stock-toast {
+    position: fixed;
+    z-index: 1100;
+    right: 16px;
+    bottom: 22px;
+    left: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: calc(100% - 32px);
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg2);
+    color: var(--text);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.16);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mobile-raw-material-stock-toast button {
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* ---------------------------------------------------------
+   BUTTON INTERACTION AND ACCESSIBILITY
+   --------------------------------------------------------- */
+
+.mobile-raw-material-stock-module button {
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-raw-material-stock-module button:focus-visible {
+    outline: 2px solid var(--raw-stock-accent);
+    outline-offset: 2px;
+}
+
+.mobile-raw-material-stock-module button:disabled {
+    cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+   --------------------------------------------------------- */
+
+@media (min-width: 600px) {
+    .mobile-raw-material-stock-page,
+    .mobile-raw-material-stock-form-page,
+    .mobile-raw-material-stock-details {
+        padding: 20px;
+    }
+
+    .mobile-raw-material-stock-date-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mobile-raw-material-stock-details-actions {
+        justify-content: flex-end;
+    }
+
+    .mobile-raw-material-stock-detail-row {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 360px) {
+    .mobile-raw-material-stock-page,
+    .mobile-raw-material-stock-form-page,
+    .mobile-raw-material-stock-details {
+        padding: 12px;
+    }
+
+    .mobile-raw-material-stock-page-header,
+    .mobile-raw-material-stock-form-header {
+        gap: 8px;
+    }
+
+    .mobile-raw-material-stock-page-header h2,
+    .mobile-raw-material-stock-form-header h2 {
+        font-size: 18px;
+    }
+
+    .mobile-raw-material-stock-add-button {
+        padding: 8px 11px;
+        font-size: 13px;
+    }
+
+    .mobile-raw-material-stock-card {
+        padding: 11px;
+    }
+
+    .mobile-raw-material-stock-card-heading {
+        flex-wrap: wrap;
+    }
+
+    .mobile-raw-material-stock-detail-row {
+        gap: 8px;
+    }
+
+    .mobile-raw-material-stock-detail-label {
+        flex-basis: 38%;
+    }
+
+    .mobile-raw-material-stock-status {
+        padding: 4px 7px;
+        font-size: 10px;
+    }
+
+    .mobile-raw-material-stock-details-actions {
+        width: 100%;
+    }
+
+    .mobile-raw-material-stock-details-actions button {
+        flex: 1;
+    }
+
+    .mobile-raw-material-stock-form-actions {
+        flex-direction: column;
+    }
+
+    .mobile-raw-material-stock-form-actions button {
+        width: 100%;
+    }
+}

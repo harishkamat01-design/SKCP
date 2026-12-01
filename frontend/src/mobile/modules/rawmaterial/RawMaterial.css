@@ -1,0 +1,862 @@
+﻿/* =========================================
+   MOBILE RAW MATERIAL - SHARED PAGE LAYOUT
+========================================= */
+
+.mobile-raw-material-page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 4px 16px 28px;
+    color: var(--text);
+}
+
+.mobile-raw-material-page *,
+.mobile-raw-material-page *::before,
+.mobile-raw-material-page *::after {
+    box-sizing: border-box;
+}
+
+/* ADD BUTTON */
+
+.mobile-raw-material-add-button {
+    display: inline-flex;
+    min-height: 30px;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.mobile-raw-material-add-button span {
+    font-size: 17px;
+    line-height: 1;
+}
+
+.mobile-raw-material-add-button:active {
+    opacity: 0.75;
+}
+
+.mobile-raw-material-add-button:focus-visible,
+.mobile-raw-material-edit-top:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   RAW MATERIAL LIST - SEARCH AND SORT
+========================================= */
+
+.mobile-raw-material-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.mobile-raw-material-filter-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 3px;
+}
+
+.mobile-raw-material-filter-heading > span {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.mobile-raw-material-filter-heading button {
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mobile-raw-material-sort-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto 42px;
+    align-items: center;
+    gap: 8px;
+}
+
+.mobile-raw-material-sort-row > label {
+    color: var(--text2);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-raw-material-sort-row select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: var(--bg2);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+}
+
+.mobile-raw-material-sort-row select:focus {
+    border-color: var(--accent);
+}
+
+.mobile-raw-material-sort-reset {
+    min-height: 36px;
+    padding: 0 7px;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.mobile-raw-material-sort-direction {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg2);
+    color: var(--text);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* =========================================
+   RAW MATERIAL LIST - CARDS
+========================================= */
+
+.mobile-raw-material-results {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mobile-raw-material-card {
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--bg2);
+    box-shadow: 0 2px 7px rgba(9, 30, 66, 0.045);
+}
+
+.mobile-raw-material-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.mobile-raw-material-identity {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 11px;
+}
+
+.mobile-raw-material-avatar {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.mobile-raw-material-identity > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mobile-raw-material-identity strong {
+    overflow-wrap: anywhere;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.mobile-raw-material-identity > div > span {
+    color: var(--text3);
+    font-size: 11px;
+}
+
+.mobile-raw-material-status {
+    flex-shrink: 0;
+    padding: 5px 8px;
+    border-radius: 20px;
+    background: var(--bg3);
+    color: var(--text2);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.mobile-raw-material-status.is-active {
+    background: var(--green-bg);
+    color: var(--green-t);
+}
+
+.mobile-raw-material-status.is-inactive {
+    background: var(--red-bg);
+    color: var(--red-t);
+}
+
+.mobile-raw-material-status.is-unknown {
+    background: var(--bg3);
+    color: var(--text2);
+}
+
+/* RAW MATERIAL CARD DETAILS */
+
+.mobile-raw-material-card-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+    padding: 13px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.mobile-raw-material-card-details > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.mobile-raw-material-card-details span {
+    color: var(--text3);
+    font-size: 11px;
+}
+
+.mobile-raw-material-card-details strong {
+    overflow-wrap: anywhere;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* RAW MATERIAL CARD ACTIONS */
+
+.mobile-raw-material-card-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.mobile-raw-material-card-actions button {
+    min-height: 37px;
+    padding: 0 8px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mobile-raw-material-card-actions button:active {
+    background: var(--bg3);
+}
+
+.mobile-raw-material-card-actions button.delete {
+    border-color: var(--red-bg);
+    color: var(--red);
+}
+
+/* =========================================
+   RAW MATERIAL LIST - STATES
+========================================= */
+
+.mobile-raw-material-state,
+.mobile-raw-material-empty {
+    display: flex;
+    min-height: 210px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 18px;
+    border: 1px dashed var(--border);
+    border-radius: 15px;
+    background: var(--bg2);
+    text-align: center;
+}
+
+.mobile-raw-material-state {
+    color: var(--text2);
+    font-size: 13px;
+}
+
+.mobile-raw-material-empty > div {
+    margin-bottom: 10px;
+    color: var(--text3);
+    font-size: 34px;
+}
+
+.mobile-raw-material-empty strong {
+    color: var(--text);
+    font-size: 15px;
+}
+
+.mobile-raw-material-empty p {
+    max-width: 270px;
+    margin: 7px 0 15px;
+    color: var(--text2);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.mobile-raw-material-empty button,
+.mobile-raw-material-error button {
+    min-height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mobile-raw-material-error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 12px;
+    border: 1px solid var(--red-bg);
+    border-radius: 11px;
+    background: var(--red-bg);
+    color: var(--red-t);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.mobile-raw-material-error button {
+    flex-shrink: 0;
+}
+
+/* =========================================
+   RAW MATERIAL ADD / EDIT FORM
+========================================= */
+
+.mobile-raw-material-form-page {
+    padding-bottom: 36px;
+}
+
+.mobile-raw-material-form-section {
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--bg2);
+}
+
+.mobile-raw-material-form-section h3 {
+    margin: 0 0 6px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.mobile-raw-material-form-section > p {
+    margin: 0 0 15px;
+    color: var(--text3);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.mobile-raw-material-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+}
+
+.mobile-raw-material-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mobile-raw-material-field > label {
+    color: var(--text2);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.mobile-raw-material-required {
+    margin-left: 3px;
+    color: var(--red);
+}
+
+.mobile-raw-material-field input,
+.mobile-raw-material-field textarea,
+.mobile-raw-material-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 11px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+}
+
+.mobile-raw-material-field textarea {
+    min-height: 88px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.mobile-raw-material-field input::placeholder,
+.mobile-raw-material-field textarea::placeholder {
+    color: var(--text3);
+}
+
+.mobile-raw-material-field input:focus,
+.mobile-raw-material-field textarea:focus,
+.mobile-raw-material-field select:focus {
+    border-color: var(--accent);
+}
+
+.mobile-raw-material-field input:disabled,
+.mobile-raw-material-field textarea:disabled,
+.mobile-raw-material-field select:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.mobile-raw-material-field input.has-error,
+.mobile-raw-material-field textarea.has-error,
+.mobile-raw-material-field select.has-error {
+    border-color: var(--red);
+}
+
+.mobile-raw-material-field-error {
+    color: var(--red);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.mobile-raw-material-form-error {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 11px 12px;
+    border: 1px solid var(--red-bg);
+    border-radius: 9px;
+    background: var(--red-bg);
+    color: var(--red-t);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.mobile-raw-material-loading {
+    display: flex;
+    min-height: 180px;
+    align-items: center;
+    justify-content: center;
+    color: var(--text2);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* RAW MATERIAL DIMENSIONS */
+
+.mobile-raw-material-dimensions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.mobile-raw-material-dimensions .mobile-raw-material-field {
+    min-width: 0;
+}
+
+.mobile-raw-material-dimensions input {
+    padding-right: 6px;
+    padding-left: 6px;
+}
+
+/* =========================================
+   RAW MATERIAL VIEW DETAILS
+========================================= */
+
+.mobile-raw-material-edit-top {
+    display: inline-flex;
+    min-height: 30px;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.mobile-raw-material-detail-card {
+    margin-top: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg2);
+}
+
+.mobile-raw-material-detail-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.mobile-raw-material-detail-title {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--text);
+}
+
+.mobile-raw-material-detail-title h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 750;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.mobile-raw-material-detail-title > span {
+    color: var(--text3);
+    font-size: 11px;
+}
+
+.mobile-raw-material-detail-section {
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.mobile-raw-material-detail-section:last-child {
+    border-bottom: 0;
+}
+
+.mobile-raw-material-detail-section h3 {
+    margin: 0 0 13px;
+    color: var(--text2);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.mobile-raw-material-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+}
+
+
+.mobile-raw-material-detail-item {
+    display: flex;
+    flex-direction: row;
+    min-width: 0;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.mobile-raw-material-detail-item:last-child {
+    border-bottom: 0;
+}
+
+.mobile-raw-material-detail-item > span {
+    flex: 0 0 42%;
+    min-width: 0;
+    color: var(--text3);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.mobile-raw-material-detail-item > strong {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: right;
+}
+
+
+.mobile-raw-material-detail-full {
+    grid-column: 1 / -1;
+}
+
+.mobile-raw-material-retry {
+    align-self: flex-start;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* =========================================
+   RAW MATERIAL - SMALL SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+    .mobile-raw-material-page {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .mobile-raw-material-card {
+        padding: 12px;
+    }
+
+    .mobile-raw-material-card-details {
+        gap: 7px;
+    }
+
+    .mobile-raw-material-card-details strong {
+        font-size: 11px;
+    }
+
+    .mobile-raw-material-status {
+        padding: 4px 6px;
+        font-size: 9px;
+    }
+
+    .mobile-raw-material-form-section {
+        padding: 13px;
+    }
+
+    .mobile-raw-material-detail-section {
+        padding: 13px;
+    }
+
+    .mobile-raw-material-sort-row {
+        grid-template-columns: auto minmax(0, 1fr) 38px;
+    }
+
+    .mobile-raw-material-sort-reset {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .mobile-raw-material-dimensions {
+        gap: 6px;
+    }
+}
+
+
+/* =========================================
+   RAW MATERIAL FORM - MOBILE BOTTOM-SHEET PICKER
+========================================= */
+
+.mobile-raw-material-picker-trigger {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 11px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.mobile-raw-material-picker-trigger:focus-visible {
+    border-color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.mobile-raw-material-picker-trigger:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.mobile-raw-material-picker-trigger.has-error {
+    border-color: var(--red);
+}
+
+.mobile-raw-material-picker-trigger > span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.mobile-raw-material-picker-arrow {
+    flex: 0 0 auto;
+    color: var(--text2);
+    font-size: 19px;
+    line-height: 1;
+}
+
+.mobile-raw-material-picker-overlay {
+    position: fixed;
+    z-index: 10000;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px 12px env(safe-area-inset-bottom, 12px);
+}
+
+.mobile-raw-material-picker-backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgba(0, 0, 0, 0.48);
+    cursor: default;
+}
+
+.mobile-raw-material-picker-sheet {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    max-height: min(70dvh, 520px);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: var(--bg2);
+    box-shadow: 0 -5px 28px rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-raw-material-picker-heading {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.mobile-raw-material-picker-heading h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.mobile-raw-material-picker-heading button {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: var(--bg3);
+    color: var(--text);
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.mobile-raw-material-picker-options {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px 12px max(12px, env(safe-area-inset-bottom, 12px));
+    -webkit-overflow-scrolling: touch;
+}
+
+.mobile-raw-material-picker-option {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.mobile-raw-material-picker-option:last-child {
+    border-bottom: 0;
+}
+
+.mobile-raw-material-picker-option.selected {
+    border-radius: 9px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.mobile-raw-material-picker-option:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+

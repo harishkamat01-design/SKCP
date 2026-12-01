@@ -40,7 +40,7 @@ function Delivery() {
         totalTrips: "",
         vehicleType: "",
         vehicleNumber: "",
-        driverName: "",
+        driverName: "", 
         transportMode: "",
         transportCost: "",
         deliveryStatus: "PENDING",

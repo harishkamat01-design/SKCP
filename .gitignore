@@ -18,6 +18,10 @@ yarn-error.log*
 .env.*
 *.env
 
+# Track frontend environment files (contain public API URLs only)
+!frontend/.env.development
+!frontend/.env.production
+
 # ==========================================================
 # Build Output
 # ==========================================================

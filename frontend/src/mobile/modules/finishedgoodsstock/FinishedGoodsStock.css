@@ -1,0 +1,801 @@
+
+/* =========================================
+   FINISHED GOODS STOCK - MOBILE MODULE
+   ========================================= */
+
+.mobile-fgs-module {
+    width: 100%;
+    min-width: 0;
+    color: var(--text);
+}
+
+.mobile-fgs-module,
+.mobile-fgs-module * {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   COMMON PAGE LAYOUT
+   ========================================= */
+
+
+.mobile-fgs-header,
+.mobile-fgs-form-header,
+.mobile-fgs-details-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.mobile-fgs-header h2,
+.mobile-fgs-form-header h2,
+.mobile-fgs-details-header h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.mobile-fgs-header p,
+.mobile-fgs-form-header p,
+.mobile-fgs-details-header p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.mobile-fgs-module button,
+.mobile-fgs-module input,
+.mobile-fgs-module select,
+.mobile-fgs-module textarea {
+    font: inherit;
+}
+
+.mobile-fgs-module button {
+    cursor: pointer;
+}
+
+.mobile-fgs-module button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+.mobile-fgs-add-button,
+.mobile-fgs-save-button,
+.mobile-fgs-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 15px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.mobile-fgs-back-button,
+.mobile-fgs-back-btn,
+.mobile-fgs-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg2);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.mobile-fgs-clear-button {
+    min-height: 34px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--bg2);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-fgs-module button:focus-visible,
+.mobile-fgs-module input:focus-visible,
+.mobile-fgs-module select:focus-visible,
+.mobile-fgs-module textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+
+/* =========================================
+   LIST TOOLBAR
+   ========================================= */
+
+.mobile-fgs-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.mobile-fgs-search {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg2);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.mobile-fgs-search::placeholder {
+    color: var(--muted);
+}
+
+.mobile-fgs-filter-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.mobile-fgs-picker-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg2);
+    color: var(--text);
+    font-size: 13px;
+    text-align: left;
+}
+
+.mobile-fgs-sort-direction {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg2);
+    color: var(--text);
+    font-size: 20px;
+}
+
+.mobile-fgs-clear-button {
+    align-self: flex-start;
+    min-height: 30px;
+    padding: 3px 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.mobile-fgs-clear-button:hover {
+    border: none;
+    background: transparent;
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   MESSAGES
+   ========================================= */
+
+.mobile-fgs-message,
+.mobile-fgs-empty {
+    padding: 20px 14px;
+    border: 1px dashed var(--border);
+    border-radius: 9px;
+    color: var(--muted);
+    background: var(--bg2);
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.mobile-fgs-error,
+.mobile-fgs-form-error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 11px 12px;
+    border: 1px solid #dc7777;
+    border-radius: 8px;
+    background: rgba(220, 80, 80, 0.08);
+    color: #d9534f;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.mobile-fgs-error button {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================
+   RECORD COUNT AND STOCK CARDS
+   ========================================= */
+
+.mobile-fgs-record-count {
+    margin: 4px 0 10px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.mobile-fgs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.mobile-fgs-card {
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg2);
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.04);
+}
+
+.mobile-fgs-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid var(--border);
+}
+
+.mobile-fgs-card-header > div {
+    min-width: 0;
+}
+
+.mobile-fgs-card-header h3 {
+    margin: 0 0 5px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.mobile-fgs-card-header p {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.mobile-fgs-status {
+    flex-shrink: 0;
+    max-width: 105px;
+    padding: 5px 8px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: rgba(112, 183, 122, 0.12);
+    color: var(--text);
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.mobile-fgs-card-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 10px;
+    padding: 13px 0;
+}
+
+.mobile-fgs-card-body > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.mobile-fgs-card-body span {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.mobile-fgs-card-body strong {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.mobile-fgs-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.mobile-fgs-card-actions button {
+    flex: 1;
+    min-width: 0;
+    min-height: 35px;
+    padding: 7px 8px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-fgs-card-actions button.danger {
+    border-color: #fecaca;
+    background: transparent;
+    color: #dc2626;
+}
+
+.mobile-fgs-card-actions button.danger:hover {
+    background: #fef2f2;
+}
+
+/* =========================================
+   FORM
+   ========================================= */
+
+.mobile-fgs-form-page {
+    padding-bottom: 20px;
+}
+
+.mobile-fgs-form-header {
+    align-items: center;
+}
+
+.mobile-fgs-form-header > div {
+    min-width: 0;
+}
+
+.mobile-fgs-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.mobile-fgs-form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg2);
+}
+
+.mobile-fgs-form-section h3 {
+    margin: 0;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.mobile-fgs-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.mobile-fgs-field label {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-fgs-field input,
+.mobile-fgs-field select,
+.mobile-fgs-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.mobile-fgs-field textarea {
+    min-height: 85px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.mobile-fgs-field input::placeholder,
+.mobile-fgs-field textarea::placeholder {
+    color: var(--muted);
+}
+
+.mobile-fgs-field input:disabled,
+.mobile-fgs-field select:disabled,
+.mobile-fgs-field textarea:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+    background: var(--bg);
+}
+
+.mobile-fgs-form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    padding-top: 4px;
+}
+
+.mobile-fgs-form-actions button {
+    flex: 1;
+    min-height: 42px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mobile-fgs-form-actions .mobile-fgs-cancel-button {
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    color: var(--text);
+}
+
+.mobile-fgs-form-actions .mobile-fgs-save-button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #ffffff;
+}
+
+/* =========================================
+   DETAILS
+   ========================================= */
+
+.mobile-fgs-details-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.mobile-fgs-details-header > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.mobile-fgs-details-header .mobile-fgs-back-btn {
+    flex-shrink: 0;
+}
+
+.mobile-fgs-details-section {
+    min-width: 0;
+    margin-bottom: 14px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg2);
+}
+
+.mobile-fgs-details-section h3 {
+    margin: 0 0 12px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.mobile-fgs-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+}
+
+.mobile-fgs-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.mobile-fgs-detail-label {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.mobile-fgs-detail-value {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.mobile-fgs-details-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+.mobile-fgs-details-actions button {
+    min-height: 40px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =========================================
+   TOAST
+   ========================================= */
+
+.mobile-fgs-toast {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: min(420px, calc(100% - 32px));
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-left: 4px solid #70b77a;
+    border-radius: 9px;
+    background: var(--bg2);
+    color: var(--text);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.mobile-fgs-toast span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.mobile-fgs-toast button {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text);
+    font-size: 21px;
+}
+
+
+/* =========================================
+   SORT PICKER BOTTOM SHEET
+   ========================================= */
+
+.mobile-fgs-picker-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 15px;
+    background: rgba(15, 23, 42, 0.48);
+}
+
+.mobile-fgs-picker-sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: min(70vh, 560px);
+    overflow-y: auto;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 16px 16px 12px 12px;
+    background: var(--bg2);
+    box-shadow: 0 -5px 25px rgba(15, 23, 42, 0.15);
+}
+
+.mobile-fgs-picker-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.mobile-fgs-picker-heading h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.mobile-fgs-picker-heading button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 20px;
+}
+
+.mobile-fgs-picker-options {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.mobile-fgs-picker-options button {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg2);
+    color: var(--text);
+    font-size: 13px;
+    text-align: left;
+}
+
+.mobile-fgs-picker-options button.selected {
+    border-color: var(--accent);
+    background: var(--bg);
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.mobile-fgs-field .mobile-fgs-picker-trigger {
+    width: 100%;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    text-align: left;
+}
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 420px) {
+    .mobile-fgs-page,
+    .mobile-fgs-form-page,
+    .mobile-fgs-details-page {
+        padding: 12px;
+    }
+
+    .mobile-fgs-header h2,
+    .mobile-fgs-form-header h2,
+    .mobile-fgs-details-header h2 {
+        font-size: 17px;
+    }
+
+    .mobile-fgs-card {
+        padding: 11px;
+    }
+
+    .mobile-fgs-details-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mobile-fgs-card-actions {
+        gap: 6px;
+    }
+
+    .mobile-fgs-card-actions button {
+        padding: 7px 5px;
+        font-size: 11px;
+    }
+}
+
+@media (min-width: 600px) {
+    .mobile-fgs-toolbar {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .mobile-fgs-search {
+        flex: 1;
+    }
+
+    .mobile-fgs-sort-row {
+        min-width: 240px;
+    }
+
+    .mobile-fgs-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    .mobile-fgs-details-header {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mobile-fgs-module *,
+    .mobile-fgs-module *::before,
+    .mobile-fgs-module *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.dark .mobile-fgs-card-actions button.danger,
+.dark-mode .mobile-fgs-card-actions button.danger,
+[data-theme="dark"] .mobile-fgs-card-actions button.danger,
+body.dark .mobile-fgs-card-actions button.danger {
+    border-color: var(--border);
+    color: #f87171;
+}
+
+.dark .mobile-fgs-card-actions button.danger:hover,
+.dark-mode .mobile-fgs-card-actions button.danger:hover,
+[data-theme="dark"] .mobile-fgs-card-actions button.danger:hover,
+body.dark .mobile-fgs-card-actions button.danger:hover {
+    background: #451f27;
+}

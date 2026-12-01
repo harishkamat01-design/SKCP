@@ -395,3 +395,45 @@
     justify-content: flex-end;
   }
 }
+
+
+
+/* ==================================================
+   MOBILE HAMBURGER MENU
+================================================== */
+
+.mobile-menu-button {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .mobile-menu-button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    padding: 8px;
+    border: 1px solid var(--border-color, #d5dbe5);
+    border-radius: 8px;
+
+    background: transparent;
+    color: inherit;
+
+    cursor: pointer;
+  }
+
+  .mobile-menu-button span {
+    display: block;
+    width: 19px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+}
+

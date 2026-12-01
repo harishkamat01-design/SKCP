@@ -1,0 +1,316 @@
+﻿
+/* ============================================================
+   MOBILE HEADER — COMMON
+   ============================================================ */
+
+.mobile-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 14px 16px 16px;
+  background: var(--mobile-header-bg, #ffffff);
+  color: var(--mobile-header-text, #172b4d);
+  border-bottom: 1px solid var(--mobile-header-border, #e8edf3);
+  box-sizing: border-box;
+}
+
+.mobile-header *,
+.mobile-header *::before,
+.mobile-header *::after {
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   STANDARD HEADER — CATEGORY AND MODULE PAGES
+   ============================================================ */
+
+.mobile-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mobile-header-logo {
+  display: flex;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.mobile-header-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mobile-header-brand-info {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mobile-header-brand-name {
+  color: var(--mobile-header-text, #172b4d);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.65px;
+  line-height: 1.2;
+}
+
+.mobile-header-brand-subtitle {
+  color: var(--mobile-header-muted, #667085);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+/* Page title and actions */
+
+.mobile-header-page {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-top: 18px;
+}
+
+.mobile-header-page-info {
+  flex: 1 1 120px;
+  min-width: 0;
+}
+
+.mobile-header-page-info h1 {
+  margin: 0;
+  color: var(--mobile-header-text, #172b4d);
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.mobile-header-page-info p {
+  margin: 4px 0 0;
+  color: var(--mobile-header-muted, #667085);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.mobile-header-action {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ============================================================
+   HOME HEADER — COMPANY BRAND AND LANGUAGE ONLY
+   ============================================================ */
+
+.mobile-header--home {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 13px;
+  min-height: 104px;
+  padding: 14px 20px;
+}
+
+.mobile-header-home-brand {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.mobile-home-logo {
+  display: flex;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mobile-home-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mobile-home-brand-info {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.mobile-home-brand-name {
+  color: var(--mobile-header-text, #172b4d);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.35px;
+}
+
+.mobile-home-brand-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.mobile-home-portal-label {
+  color: var(--mobile-header-muted, #667085);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.mobile-home-language {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--mobile-header-muted, #667085);
+  font-size: 12px;
+}
+
+.mobile-home-language-button {
+  padding: 3px 5px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--mobile-header-muted, #667085);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.mobile-home-language-button.active {
+  border-color: #d6e5ff;
+  background: #eaf2ff;
+  color: #315b96;
+}
+
+/* ============================================================
+   DARK THEME
+   ============================================================ */
+
+.dark .mobile-header {
+  --mobile-header-bg: #111827;
+  --mobile-header-text: #e6edf7;
+  --mobile-header-muted: #a6b3c5;
+  --mobile-header-border: #293548;
+}
+
+.dark .mobile-home-language-button.active {
+  border-color: #35547c;
+  background: #1c2b43;
+  color: #a8ccff;
+}
+
+/* ============================================================
+   MOBILE THEME TOGGLE — CATEGORY AND MODULE PAGES
+   ============================================================ */
+
+.mobile-theme-toggle {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid var(--mobile-header-border, #dce3ec);
+  border-radius: 7px;
+  background: var(--mobile-header-bg, #ffffff);
+  color: var(--mobile-header-text, #172b4d);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mobile-theme-toggle:active {
+  opacity: 0.7;
+}
+
+.mobile-theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   RESPONSIVE HEADER
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .mobile-header--home {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+
+  .mobile-header-home-brand {
+    width: 100%;
+  }
+
+  .mobile-home-brand-name {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 380px) {
+  .mobile-header {
+    padding: 12px 12px 14px;
+  }
+
+  .mobile-header-page {
+    margin-top: 15px;
+    gap: 9px;
+  }
+
+  .mobile-header-page-info h1 {
+    font-size: 19px;
+  }
+
+  .mobile-header-action {
+    gap: 5px;
+  }
+
+  .mobile-header--home {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .mobile-home-logo {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .mobile-home-brand-name {
+    font-size: 12px;
+  }
+}

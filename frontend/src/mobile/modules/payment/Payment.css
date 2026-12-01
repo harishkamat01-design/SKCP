@@ -1,0 +1,1239 @@
+
+/* =========================================================
+   MOBILE PAYMENT MODULE
+   Scoped styles - does not affect desktop Payment module
+   ========================================================= */
+
+.mobile-payment-module {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    color: var(--text-primary, #1f2937);
+    box-sizing: border-box;
+}
+
+.mobile-payment-module *,
+.mobile-payment-module *::before,
+.mobile-payment-module *::after {
+    box-sizing: border-box;
+}
+
+/* -------------------------
+   Loading and common states
+   ------------------------- */
+
+.mobile-payment-loading,
+.mobile-payment-message,
+.mobile-payment-empty {
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--text-secondary, #64748b);
+    font-size: 14px;
+}
+
+.mobile-payment-error {
+    margin: 12px 0;
+    padding: 12px 14px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.mobile-payment-error button {
+    margin-top: 10px;
+    min-height: 36px;
+    padding: 7px 13px;
+    border: none;
+    border-radius: 7px;
+    background: var(--primary-color, #2563eb);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* -------------------------
+   List header
+   ------------------------- */
+
+.mobile-payment-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.mobile-payment-header h2,
+.mobile-payment-form-header h2 {
+    margin: 0;
+    color: var(--text-primary, #1f2937);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.mobile-payment-header p {
+    margin: 4px 0 0;
+    color: var(--text-secondary, #64748b);
+    font-size: 12px;
+}
+
+.mobile-payment-add-button,
+.mobile-payment-add-btn {
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary-color, #2563eb);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* -------------------------
+   Search and date filters
+   ------------------------- */
+
+.mobile-payment-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 13px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 9px;
+    background: var(--card-bg, #ffffff);
+}
+
+.mobile-payment-search {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.mobile-payment-search input,
+.mobile-payment-search-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 13px;
+    border: 1px solid var(--border-color, #d1d5db);
+    border-radius: 8px;
+    outline: none;
+    background: var(--input-bg, #ffffff);
+    color: var(--text-primary, #1f2937);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.mobile-payment-search input:focus,
+.mobile-payment-search-input:focus {
+    border-color: var(--primary-color, #2563eb);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+.mobile-payment-date-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.mobile-payment-date-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.mobile-payment-date-field > span {
+    color: var(--text-primary, #374151);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mobile-payment-date-field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px;
+    border: 1px solid var(--border-color, #cbd5e1);
+    border-radius: 7px;
+    outline: none;
+    background: var(--input-bg, #ffffff);
+    color: var(--text-primary, #1f2937);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.mobile-payment-date-field input:focus {
+    border-color: var(--primary-color, #2563eb);
+}
+
+.mobile-payment-filter-error {
+    margin: 0;
+    color: #dc2626;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.mobile-payment-filter-actions {
+    display: flex;
+    gap: 9px;
+}
+
+.mobile-payment-filter-actions button {
+    flex: 1;
+    min-height: 39px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color, #cbd5e1);
+    border-radius: 7px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text-primary, #334155);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mobile-payment-filter-actions button[type="submit"],
+.mobile-payment-filter-actions .mobile-payment-search-btn {
+    border-color: var(--primary-color, #2563eb);
+    background: var(--primary-color, #2563eb);
+    color: #ffffff;
+}
+
+.mobile-payment-filter-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* -------------------------
+   Sorting controls
+   ------------------------- */
+
+.mobile-payment-module .mobile-payment-sort-controls {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+}
+
+.mobile-payment-module .mobile-payment-sort-field {
+    display: inline-flex;
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 9px 12px;
+    border: 1px solid var(--border-color, #cbd5e1);
+    border-radius: 7px;
+    outline: none;
+    background: var(--input-bg, #ffffff);
+    color: var(--text-primary, #334155);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.mobile-payment-module .mobile-payment-sort-field > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mobile-payment-module .mobile-payment-sort-field > span:last-child {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: var(--text-secondary, #64748b);
+}
+
+.mobile-payment-module .mobile-payment-sort-field:hover {
+    border-color: var(--primary-color, #2563eb);
+}
+
+.mobile-payment-module .mobile-payment-sort-field:focus-visible {
+    outline: 2px solid var(--primary-color, #2563eb);
+    outline-offset: 2px;
+}
+
+.mobile-payment-module .mobile-payment-sort-direction {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 8px;
+    border: 1px solid var(--border-color, #cbd5e1);
+    border-radius: 7px;
+    background: var(--input-bg, #ffffff);
+    color: var(--text-primary, #334155);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.mobile-payment-module .mobile-payment-sort-direction:hover {
+    border-color: var(--primary-color, #2563eb);
+}
+
+.mobile-payment-module .mobile-payment-sort-direction:focus-visible {
+    outline: 2px solid var(--primary-color, #2563eb);
+    outline-offset: 2px;
+}
+
+
+/* -------------------------
+   Payment list cards
+   ------------------------- */
+
+.mobile-payment-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mobile-payment-card {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 10px;
+    background: var(--card-bg, #ffffff);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.mobile-payment-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.mobile-payment-card-header > div {
+    min-width: 0;
+}
+
+.mobile-payment-card-header strong {
+    display: block;
+    color: var(--text-primary, #1f2937);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.mobile-payment-card-header > div > span {
+    display: block;
+    margin-top: 4px;
+    color: var(--text-secondary, #64748b);
+    font-size: 11px;
+}
+
+.mobile-payment-label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text-secondary, #64748b);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.mobile-payment-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    max-width: 48%;
+    padding: 5px 8px;
+    border: 1px solid #bfdbfe;
+    border-radius: 20px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.mobile-payment-status.paid {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.mobile-payment-status.pending,
+.mobile-payment-status.unpaid {
+    border-color: #fde68a;
+    background: #fffbeb;
+    color: #92400e;
+}
+
+.mobile-payment-status.partially_paid,
+.mobile-payment-status.partial {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.mobile-payment-card-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 10px;
+    padding: 13px 0;
+}
+
+.mobile-payment-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 10px;
+    min-width: 0;
+    padding: 13px 0;
+    overflow-wrap: anywhere;
+}
+
+.mobile-payment-info > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.mobile-payment-info > div > span,
+.mobile-payment-info > span,
+.mobile-payment-info .mobile-payment-label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text-secondary, #64748b);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.mobile-payment-info strong {
+    display: block;
+    color: var(--text-primary, #1f2937);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+/* -------------------------
+   Payment card actions
+   ------------------------- */
+
+.mobile-payment-card-actions,
+.mobile-payment-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 11px;
+    border-top: 1px solid var(--border-color, #e5e7eb);
+}
+
+.mobile-payment-card-actions button,
+.mobile-payment-actions button {
+    min-height: 36px;
+    padding: 8px 13px;
+    border: 1px solid var(--border-color, #cbd5e1);
+    border-radius: 7px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text-primary, #334155);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mobile-payment-card-actions button:first-child,
+.mobile-payment-actions button:first-child {
+    border-color: var(--primary-color, #2563eb);
+    background: var(--primary-color, #2563eb);
+    color: #ffffff;
+}
+
+.mobile-payment-card-actions button.danger,
+.mobile-payment-actions button.danger {
+    border-color: #dc2626;
+    background: #dc2626;
+    color: #ffffff;
+}
+
+/* Allocated payments remain protected from direct edit/delete. */
+.mobile-payment-card-actions button:disabled,
+.mobile-payment-actions button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    filter: grayscale(0.25);
+}
+
+.mobile-payment-card-actions button:first-child:disabled,
+.mobile-payment-actions button:first-child:disabled {
+    opacity: 0.75;
+}
+
+.mobile-payment-count {
+    margin-top: 14px;
+    color: var(--text-secondary, #64748b);
+    font-size: 12px;
+    text-align: right;
+}
+
+/* -------------------------
+   Shared pagination
+   MobilePagination.css controls
+   the pagination component itself
+   ------------------------- */
+
+.mobile-payment-pagination {
+    width: 100%;
+    margin-top: 16px;
+}
+
+/* -------------------------
+   Form and details headers
+   ------------------------- */
+
+.mobile-payment-form-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.mobile-payment-back-btn {
+    min-height: 38px;
+    padding: 7px 11px;
+    border: 1px solid var(--border-color, #cbd5e1);
+    border-radius: 7px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text-primary, #334155);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* -------------------------
+   Payment form
+   ------------------------- */
+
+.mobile-payment-form {
+    width: 100%;
+    min-width: 0;
+}
+
+.mobile-payment-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+}
+
+.mobile-payment-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.mobile-payment-field label {
+    color: var(--text-primary, #374151);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mobile-payment-field input,
+.mobile-payment-field select,
+.mobile-payment-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color, #cbd5e1);
+    border-radius: 7px;
+    outline: none;
+    background: var(--input-bg, #ffffff);
+    color: var(--text-primary, #1f2937);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.mobile-payment-field textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.mobile-payment-field input:focus,
+.mobile-payment-field select:focus,
+.mobile-payment-field textarea:focus {
+    border-color: var(--primary-color, #2563eb);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+.mobile-payment-field input:disabled,
+.mobile-payment-field select:disabled {
+    background: var(--disabled-bg, #f1f5f9);
+    color: var(--text-secondary, #64748b);
+    cursor: not-allowed;
+}
+
+.mobile-payment-field-error {
+    color: #dc2626;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.mobile-payment-field-full {
+    grid-column: 1 / -1;
+}
+
+.mobile-payment-order-summary {
+    padding: 13px;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.mobile-payment-order-summary strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.mobile-payment-form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.mobile-payment-form-actions button {
+    flex: 1;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color, #cbd5e1);
+    border-radius: 8px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text-primary, #334155);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mobile-payment-form-actions button[type="submit"] {
+    border-color: var(--primary-color, #2563eb);
+    background: var(--primary-color, #2563eb);
+    color: #ffffff;
+}
+
+.mobile-payment-form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* -------------------------
+   Payment details
+   ------------------------- */
+
+.mobile-payment-details {
+    width: 100%;
+    min-width: 0;
+}
+
+.mobile-payment-detail-card {
+    padding: 15px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 10px;
+    background: var(--card-bg, #ffffff);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.mobile-payment-detail-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.mobile-payment-detail-heading h3 {
+    margin: 0;
+    color: var(--text-primary, #1f2937);
+    font-size: 17px;
+}
+
+.mobile-payment-detail-amount {
+    padding: 18px 0;
+    color: var(--primary-color, #2563eb);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.mobile-payment-detail-amount span {
+    display: block;
+    margin-top: 4px;
+    color: var(--text-secondary, #64748b);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.mobile-payment-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 10px;
+}
+
+.mobile-payment-detail-remarks {
+    margin-top: 16px;
+    padding-top: 13px;
+    border-top: 1px solid var(--border-color, #e5e7eb);
+}
+
+.mobile-payment-detail-remarks p {
+    margin: 5px 0 0;
+    color: var(--text-primary, #374151);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* -------------------------
+   Allocation section
+   ------------------------- */
+
+.mobile-payment-allocation-section {
+    margin-top: 18px;
+}
+
+.mobile-payment-allocation-section h3 {
+    margin: 0 0 12px;
+    color: var(--text-primary, #1f2937);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.mobile-payment-allocation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mobile-payment-allocation-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 10px;
+    padding: 13px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 9px;
+    background: var(--card-bg, #ffffff);
+}
+
+.mobile-payment-readonly-note {
+    width: 100%;
+    margin: 4px 0 0;
+    padding: 12px;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.mobile-payment-detail-actions {
+    margin-top: 16px;
+}
+
+/* -------------------------
+   Toast message
+   ------------------------- */
+
+.mobile-payment-toast {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    left: 16px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 12px 15px;
+    border-radius: 9px;
+    background: #1f2937;
+    color: #ffffff;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+    font-size: 13px;
+}
+
+.mobile-payment-toast button {
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* -------------------------
+   Dark theme
+   Supports common app theme
+   attributes and class names.
+   ------------------------- */
+
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module,
+.mobile-payment-module:is(
+    [data-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark
+) 
+
+{
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --card-bg: #1e293b;
+    --input-bg: #0f172a;
+    --border-color: #475569;
+    --disabled-bg: #334155;
+
+    color: #f1f5f9;
+    color-scheme: dark;
+}
+
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-filters,
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-card,
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-detail-card,
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-allocation-card {
+    border-color: #475569;
+    background: #1e293b;
+}
+
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module input,
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module select,
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module textarea {
+    border-color: #475569;
+    background-color: #0f172a;
+    color: #f1f5f9;
+    color-scheme: dark;
+}
+
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-back-btn,
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-actions button,
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-card-actions button,
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-filter-actions button,
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-sort-direction {
+    border-color: #475569;
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-actions button:first-child,
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-card-actions button:first-child,
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-filter-actions button[type="submit"],
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-filter-actions .mobile-payment-search-btn {
+    border-color: var(--primary-color, #3b82f6);
+    background: var(--primary-color, #3b82f6);
+    color: #ffffff;
+}
+
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-card-actions button.danger,
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-actions button.danger {
+    border-color: #dc2626;
+    background: #dc2626;
+    color: #ffffff;
+}
+
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-status {
+    border-color: #1e40af;
+    background: #172554;
+    color: #bfdbfe;
+}
+
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-status.paid {
+    border-color: #166534;
+    background: #052e16;
+    color: #bbf7d0;
+}
+
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-status.pending,
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-status.unpaid {
+    border-color: #92400e;
+    background: #451a03;
+    color: #fde68a;
+}
+
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-order-summary {
+    border-color: #1e40af;
+    background: #172554;
+    color: #bfdbfe;
+}
+
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-readonly-note {
+    border-color: #92400e;
+    background: #451a03;
+    color: #fde68a;
+}
+
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-error {
+    border-color: #7f1d1d;
+    background: #450a0a;
+    color: #fecaca;
+}
+
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-field input:disabled,
+:is(
+    html[data-theme="dark"],
+    body[data-theme="dark"],
+    [data-bs-theme="dark"],
+    .dark,
+    .dark-mode,
+    .dark-theme,
+    .theme-dark,
+    html.dark,
+    body.dark
+) .mobile-payment-module .mobile-payment-field select:disabled {
+    background: #334155;
+    color: #cbd5e1;
+}
+
+/* -------------------------
+   Small screen adjustments
+   ------------------------- */
+
+@media (max-width: 360px) {
+    .mobile-payment-module {
+        padding: 9px;
+    }
+
+    .mobile-payment-header h2,
+    .mobile-payment-form-header h2 {
+        font-size: 17px;
+    }
+
+    .mobile-payment-add-button,
+    .mobile-payment-add-btn {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .mobile-payment-card,
+    .mobile-payment-detail-card {
+        padding: 11px;
+    }
+
+    .mobile-payment-detail-amount {
+        font-size: 22px;
+    }
+
+    .mobile-payment-card-actions button,
+    .mobile-payment-actions button {
+        flex: 1;
+    }
+
+    .mobile-payment-date-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mobile-payment-sort-controls {
+        gap: 7px;
+    }
+
+    .mobile-payment-sort-direction {
+        padding: 8px 9px;
+        font-size: 12px;
+    }
+}
